@@ -36,6 +36,7 @@ function projectsSchema(t, path, locale) {
               description: project.kind,
               applicationCategory: 'BusinessApplication',
               operatingSystem: 'Web',
+              ...project.schema,
               author: { '@id': PERSON_ID },
               ...(project.links.site ? { url: project.links.site } : {}),
               ...(project.links.repo ? { codeRepository: project.links.repo } : {}),
@@ -84,7 +85,7 @@ function CaseStudy({ project, labels, shotAlt }) {
             </ul>
 
             {project.image && (
-              <BrowserFrame src={project.image} alt={shotAlt(project.name)} url={project.links.site} className="mt-2" />
+              <BrowserFrame src={project.image} alt={project.imageAlt ?? shotAlt(project.name)} url={project.links.site} className="mt-2" />
             )}
 
             {(project.links.site || project.links.repo) && (
@@ -92,7 +93,7 @@ function CaseStudy({ project, labels, shotAlt }) {
                 {project.links.site && (
                   <Button asChild size="sm">
                     <a href={project.links.site} target="_blank" rel="noopener noreferrer">
-                      {labels.site}
+                      {project.links.siteLabel ?? labels.site}
                       <ArrowUpRight weight="bold" aria-hidden="true" />
                     </a>
                   </Button>
