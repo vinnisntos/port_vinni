@@ -79,10 +79,10 @@ export default function EmailValidator() {
           {result && (
             <div
               role="status"
-              className={`p-4 border rounded-xl flex items-center gap-3 ${
+              className={`p-4 flex items-center gap-3 ${
                 result.valid
-                  ? 'bg-primary/[0.08] border-primary/30 text-primary'
-                  : 'bg-destructive/[0.08] border-destructive/30 text-destructive'
+                  ? 'bg-primary/[0.08] text-primary'
+                  : 'bg-destructive/[0.08] text-destructive'
               }`}
             >
               {result.valid ? (
@@ -90,27 +90,27 @@ export default function EmailValidator() {
               ) : (
                 <XCircle className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
               )}
-              <span className="text-sm font-medium">{result.message}</span>
+              <span className="text-small font-medium">{result.message}</span>
             </div>
           )}
         </div>
       </Card>
 
       <Card className="mt-6">
-        <h2 className="mb-4 text-xl font-semibold tracking-tight">
+        <h2 className="mb-4 text-lead font-semibold">
           Como funciona
         </h2>
-        <ul className="grid max-w-[60ch] gap-3 text-base leading-relaxed text-foreground/80">
+        <ul className="grid max-w-[60ch] gap-3 text-body leading-relaxed text-foreground/80">
           <li className="flex items-start gap-3">
-            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
+            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
             Verifica o formato geral do e-mail (nome@dominio.com)
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
+            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
             Valida se há pelo menos um ponto no domínio
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
+            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
             Verifica se o tamanho total não excede 254 caracteres
           </li>
         </ul>

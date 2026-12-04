@@ -102,13 +102,13 @@ export default function CEPFinder() {
           {address && (
             <div className="glass-inset rounded-xl p-5">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-sm font-medium text-primary flex items-center gap-2">
+                <span className="text-small font-medium text-primary flex items-center gap-2">
                   <MapPin aria-hidden="true" /> Endereço Encontrado
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyAddress}
-                  className="text-muted-foreground hover:text-primary transition-colors text-xs flex items-center gap-1 p-1"
+                  className="text-muted-foreground hover:text-primary transition-colors text-small flex items-center gap-1 p-1"
                   aria-label="Copiar endereço completo"
                 >
                   {copied ? (
@@ -123,29 +123,29 @@ export default function CEPFinder() {
                 </button>
               </div>
 
-              <dl className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <dl className="grid grid-cols-1 md:grid-cols-2 gap-4 text-small">
                 <div>
-                  <dt className="text-sm text-muted-foreground">Logradouro</dt>
+                  <dt className="text-small text-muted-foreground">Logradouro</dt>
                   <dd className="text-foreground">{address.logradouro || 'N/A'}</dd>
                 </div>
                 <div>
-                  <dt className="text-sm text-muted-foreground">Bairro</dt>
+                  <dt className="text-small text-muted-foreground">Bairro</dt>
                   <dd className="text-foreground">{address.bairro || 'N/A'}</dd>
                 </div>
                 <div>
-                  <dt className="text-sm text-muted-foreground">Cidade</dt>
+                  <dt className="text-small text-muted-foreground">Cidade</dt>
                   <dd className="text-foreground">{address.localidade || 'N/A'}</dd>
                 </div>
                 <div>
-                  <dt className="text-sm text-muted-foreground">UF</dt>
+                  <dt className="text-small text-muted-foreground">UF</dt>
                   <dd className="text-foreground">{address.uf || 'N/A'}</dd>
                 </div>
                 <div>
-                  <dt className="text-sm text-muted-foreground">Complemento</dt>
+                  <dt className="text-small text-muted-foreground">Complemento</dt>
                   <dd className="text-foreground">{address.complemento || 'N/A'}</dd>
                 </div>
                 <div>
-                  <dt className="text-sm text-muted-foreground">DDD</dt>
+                  <dt className="text-small text-muted-foreground">DDD</dt>
                   <dd className="text-foreground">{address.ddd || 'N/A'}</dd>
                 </div>
               </dl>
@@ -155,24 +155,24 @@ export default function CEPFinder() {
       </Card>
 
       <Card className="mt-6">
-        <h2 className="mb-4 text-xl font-semibold tracking-tight">
+        <h2 className="mb-4 text-lead font-semibold">
           Sobre a API
         </h2>
-        <ul className="grid max-w-[60ch] gap-3 text-base leading-relaxed text-foreground/80">
+        <ul className="grid max-w-[60ch] gap-3 text-body leading-relaxed text-foreground/80">
           <li className="flex items-start gap-3">
-            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
+            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
             Utiliza a API pública ViaCEP (gratuita, sem necessidade de cadastro)
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
+            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
             Dados oficiais dos Correios do Brasil
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
+            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
             Não armazena ou registra buscas realizadas
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
+            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
             CEP deve conter exatamente 8 dígitos
           </li>
         </ul>

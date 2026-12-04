@@ -47,7 +47,7 @@ export default function MatrixRain({ onDone }) {
       ctx.fillStyle = 'rgba(0, 0, 0, 0.14)';
       ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'source-over';
-      ctx.font = `${size - 2}px "Geist Mono Variable", monospace`;
+      ctx.font = `${size - 2}px "Geist Mono Variable", monospace`; // taste-skill-ignore: chuva de caracteres (efeito de terminal)
       drops.forEach((y, i) => {
         const char = GLYPHS[(Math.random() * GLYPHS.length) | 0];
         ctx.fillStyle = Math.random() > 0.96 ? '#e4ecf7' : '#4ea8ff';

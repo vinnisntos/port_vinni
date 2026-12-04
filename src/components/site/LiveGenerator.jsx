@@ -41,19 +41,19 @@ function DocPanel({ kind, t }) {
           {value ? (
             <m.div
               key={value}
-              initial={{ opacity: 0, y: 8, filter: 'blur(4px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -8, filter: 'blur(4px)' }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             >
               <output
                 aria-live="polite"
-                className="block font-mono text-[clamp(1.5rem,4vw,2.1rem)] font-medium tracking-tight text-foreground tabular-nums"
+                className="block text-head leading-none tracking-[-0.02em] text-foreground tabular-nums"
               >
                 {value}
               </output>
               {doc.validate(value) && (
-                <p className="mt-2 flex items-center gap-1.5 text-sm text-primary">
+                <p className="mt-3 flex items-center gap-1.5 text-small text-foreground">
                   <SealCheck className="size-4" weight="fill" aria-hidden="true" />
                   {t.valid}
                 </p>
@@ -65,7 +65,7 @@ function DocPanel({ kind, t }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="text-base leading-relaxed text-muted-foreground"
+              className="text-body text-foreground/85"
             >
               {t.empty}
             </m.p>
@@ -74,7 +74,7 @@ function DocPanel({ kind, t }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={handleGenerate}>
+        <Button variant="secondary" onClick={handleGenerate}>
           <ArrowsClockwise weight="bold" aria-hidden="true" />
           {t.generate} {doc.label}
         </Button>
@@ -84,7 +84,7 @@ function DocPanel({ kind, t }) {
         </Button>
         <Link
           to={doc.path}
-          className="group ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="group ml-auto inline-flex items-center gap-1.5 text-small text-foreground underline decoration-primary underline-offset-4 transition-colors hover:text-primary"
         >
           {t.open}
           <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" weight="bold" aria-hidden="true" />
@@ -97,10 +97,10 @@ function DocPanel({ kind, t }) {
 /** O "elemento vivo" da home: gera CPF/CNPJ válidos ali mesmo, com as funções reais das ferramentas. */
 export default function LiveGenerator({ t }) {
   return (
-    <GlassCard spotlight className="p-5 md:p-7">
+    <GlassCard className="p-5 md:p-8">
       <Tabs defaultValue="cpf">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h3 className="text-lg font-semibold tracking-tight">{t.title}</h3>
+          <h3 className="text-lead">{t.title}</h3>
           <TabsList aria-label={t.title}>
             <TabsTrigger value="cpf">CPF</TabsTrigger>
             <TabsTrigger value="cnpj">CNPJ</TabsTrigger>

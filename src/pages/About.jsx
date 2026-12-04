@@ -94,10 +94,18 @@ function personSchema(locale, path, courses) {
   };
 }
 
+// Telas dos sistemas, ao lado do item da trajetória que fala deles.
+const JOB_SHOTS = {
+  PendurAi: '/shots/pendurai.webp',
+  'Life OS': '/shots/lifeos.webp',
+  'Projetos Independentes': '/shots/agenda.webp',
+  'Independent Projects': '/shots/agenda.webp',
+};
+
 function SectionTitle({ id, children }) {
   return (
     <Reveal>
-      <h2 id={id} className="text-3xl leading-tight font-bold tracking-[-0.03em] md:text-4xl">
+      <h2 id={id} className="text-head leading-none text-foreground">
         {children}
       </h2>
     </Reveal>
@@ -106,17 +114,17 @@ function SectionTitle({ id, children }) {
 
 function ProfileCard({ t, locale }) {
   return (
-    <GlassCard spotlight className="flex flex-col gap-6">
+    <GlassCard className="flex flex-col gap-6">
       <div className="flex items-center gap-4">
         <span
           aria-hidden="true"
-          className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-black tracking-tight text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.4)]"
+          className="flex size-16 shrink-0 items-center justify-center rounded-full bg-surface-2 text-lead font-semibold text-foreground"
         >
           VS
         </span>
         <div>
-          <p className="text-xl font-semibold tracking-tight">Vinnicius Santos</p>
-          <p className="text-sm text-muted-foreground">Vinnicius Gabriel Matos dos Santos</p>
+          <p className="text-lead text-foreground">Vinnicius Santos</p>
+          <p className="text-small text-muted-foreground">Vinnicius Gabriel Matos dos Santos</p>
         </div>
       </div>
 
@@ -124,9 +132,9 @@ function ProfileCard({ t, locale }) {
         {t.profile.roleTag}
       </Badge>
 
-      <p className="text-base leading-relaxed text-foreground/80">{t.profile.bio}</p>
+      <p className="text-body text-foreground/85">{t.profile.bio}</p>
 
-      <dl className="grid gap-3 text-sm">
+      <dl className="grid gap-3 text-body">
         <div className="flex items-center gap-3">
           <dt className="sr-only">{locale === 'en' ? 'Location' : 'Localização'}</dt>
           <MapPin className="size-4 shrink-0 text-primary" weight="bold" aria-hidden="true" />
@@ -162,12 +170,12 @@ function ProfileCard({ t, locale }) {
       </div>
 
       <div className="flex gap-2">
-        <Button asChild variant="ghost" size="sm">
+        <Button asChild variant="ghost" size="md">
           <a href="https://github.com/vinnisntos" target="_blank" rel="noopener noreferrer">
             <GithubLogo weight="bold" aria-hidden="true" /> {t.social.github}
           </a>
         </Button>
-        <Button asChild variant="ghost" size="sm">
+        <Button asChild variant="ghost" size="md">
           <a href="https://linkedin.com/in/vinnisantos" target="_blank" rel="noopener noreferrer">
             <LinkedinLogo weight="bold" aria-hidden="true" /> {t.social.linkedin}
           </a>
@@ -186,23 +194,16 @@ export default function About() {
   const h = t.sectionHeadings;
   const timelineRef = useRef(null);
 
-  // Linha do tempo: a linha azul acompanha a rolagem pela lista e cada ponto
-  // acende quando o item passa do meio da tela. Com movimento reduzido, a
-  // linha já aparece inteira e os pontos acesos.
+  // Linha do tempo: cada ponto ganha o acento quando o item passa do meio da
+  // tela. Com movimento reduzido, os pontos já aparecem acesos.
   useGSAP(
     () => {
       const items = gsap.utils.toArray('.timeline__item');
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: reduce)', () => {
-        gsap.set('[data-timeline-progress]', { scaleY: 1 });
         items.forEach((item) => item.classList.add('is-reached'));
       });
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.to('[data-timeline-progress]', {
-          scaleY: 1,
-          ease: 'none',
-          scrollTrigger: { trigger: timelineRef.current, start: 'top 60%', end: 'bottom 60%', scrub: 0.4 },
-        });
         items.forEach((item) => {
           ScrollTrigger.create({
             trigger: item,
@@ -232,43 +233,63 @@ export default function About() {
       />
       <PageHeader title={t.pageHeader.title} accent={t.pageHeader.accent} />
 
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="grid grid-cols-1 gap-24 lg:grid-cols-12 lg:gap-14">
         <aside className="lg:col-span-4" aria-label={locale === 'en' ? 'Profile summary' : 'Resumo do perfil'}>
           <Reveal className="lg:sticky lg:top-28">
             <ProfileCard t={t} locale={locale} />
           </Reveal>
         </aside>
 
-        <div className="flex flex-col gap-24 lg:col-span-8">
+        <div className="flex flex-col gap-32 lg:col-span-8 lg:gap-40">
           {/* História: texto corrido, sem painel */}
           <section aria-labelledby="history-heading">
             <SectionTitle id="history-heading">{h.history}</SectionTitle>
             <Reveal delay={0.07}>
-              <div className="mt-6 flex max-w-[65ch] flex-col gap-5 text-lg leading-relaxed text-foreground/80">
+              <div className="mt-8 flex max-w-[65ch] flex-col gap-5 text-body text-foreground/90">
                 {history}
               </div>
+            </Reveal>
+            <Reveal as="figure" delay={0.1} className="m-0 mt-12">
+              <img
+                src="/world/rio-sorocaba.webp"
+                alt={locale === 'en' ? 'The Sorocaba river and downtown Sorocaba' : 'O rio Sorocaba e o centro de Sorocaba'}
+                width="1600"
+                height="1072"
+                loading="lazy"
+                decoding="async"
+                className="lowkey block h-auto w-full"
+              />
+              <figcaption className="mt-3 text-small text-muted-foreground">
+                {locale === 'en' ? 'Sorocaba, where I live and work.' : 'Sorocaba, onde moro e trabalho.'}{' '}
+                <a
+                  href="https://commons.wikimedia.org/w/index.php?curid=35980429"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 hover:text-foreground"
+                >
+                  {locale === 'en' ? 'Photo' : 'Foto'}: RobSabino, CC BY 2.0, via Wikimedia Commons
+                </a>
+              </figcaption>
             </Reveal>
           </section>
 
           {/* Como trabalho: grade 2x2 + lista de evolução */}
           <section aria-labelledby="work-heading">
             <SectionTitle id="work-heading">{h.workProfile}</SectionTitle>
-            <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <ul className="mt-10 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2">
               {t.workProfile.strengths.map((item, i) => (
                 <Reveal as="li" key={item.title} delay={0.05 + i * 0.06}>
-                  <GlassCard spotlight className="h-full p-6">
-                    <h3 className="text-lg leading-snug font-semibold tracking-tight">{item.title}</h3>
-                    <p className="mt-2 text-base leading-relaxed text-foreground/75">{item.text}</p>
-                  </GlassCard>
+                  <h3 className="text-body font-semibold text-foreground">{item.title}</h3>
+                  <p className="mt-2 text-body text-foreground/85">{item.text}</p>
                 </Reveal>
               ))}
             </ul>
             <Reveal delay={0.1}>
-              <div className="mt-8 rounded-[var(--radius-panel)] bg-primary/[0.07] p-6 ring-1 ring-primary/20 ring-inset md:p-8">
-                <h3 className="text-base font-semibold text-primary">{h.growth}</h3>
+              <div className="mt-12 bg-surface p-6 md:p-8">
+                <h3 className="text-lead text-foreground">{h.growth}</h3>
                 <ul className="mt-4 grid gap-3">
                   {t.workProfile.growth.map((item) => (
-                    <li key={item} className="text-base leading-relaxed text-foreground/85">
+                    <li key={item} className="text-body text-foreground/85">
                       {item}
                     </li>
                   ))}
@@ -283,11 +304,11 @@ export default function About() {
             <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
               {t.skillGroups.map((group, i) => (
                 <Reveal key={group.title} delay={0.04 + (i % 2) * 0.06}>
-                  <h3 className="text-sm font-semibold text-muted-foreground">{group.title}</h3>
-                  <ul className="mt-3 flex flex-wrap gap-2">
+                  <h3 className="text-body font-semibold text-foreground">{group.title}</h3>
+                  <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                     {group.items.map((skill) => (
                       <li key={skill.name}>
-                        <Badge className="py-1.5 text-sm">
+                        <Badge className="text-body text-foreground/85">
                           <skill.icon className="text-primary" aria-hidden="true" />
                           {skill.name}
                         </Badge>
@@ -299,69 +320,76 @@ export default function About() {
             </div>
           </section>
 
-          {/* Experiência: linha do tempo em vidro */}
+          {/* Experiência: linha do tempo, um ponto por item */}
           <section aria-labelledby="experience-heading">
             <SectionTitle id="experience-heading">{h.experience}</SectionTitle>
-            <ol ref={timelineRef} className="relative mt-8 grid gap-4 pl-8 md:pl-12">
-              {/* Trilho e linha de progresso (decorativos): a linha estica com a rolagem */}
-              <li aria-hidden="true" className="absolute top-2 bottom-2 left-[7px] w-px bg-white/10 md:left-[11px]">
-                <span data-timeline-progress className="block h-full w-full origin-top scale-y-0 bg-primary" />
-              </li>
+            <ol ref={timelineRef} className="relative mt-10 grid gap-20 pl-8 md:pl-12">
               {t.experience.map((job) => (
                 <Reveal as="li" key={job.company} className="timeline__item relative">
                   <span
                     aria-hidden="true"
-                    className="timeline__dot absolute top-8 -left-8 size-[15px] rounded-full border border-white/20 bg-background md:top-10 md:-left-12 md:ml-1"
+                    className="timeline__dot absolute top-2.5 -left-8 size-[13px] rounded-full bg-surface-2 md:-left-12 md:ml-1"
                   />
-                  <GlassCard className="p-6 md:p-8">
+                  <div>
                     <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-6">
-                      <h3 className="text-2xl font-semibold tracking-tight">{job.company}</h3>
-                      <span className="shrink-0 text-sm text-muted-foreground tabular-nums">{job.period}</span>
+                      <h3 className="text-lead text-foreground">{job.company}</h3>
+                      <span className="shrink-0 text-small text-muted-foreground tabular-nums">{job.period}</span>
                     </div>
-                    <p className="mt-1 text-base text-primary">{job.role}</p>
+                    <p className="mt-1 text-body text-muted-foreground">{job.role}</p>
+                    {JOB_SHOTS[job.company] && (
+                      <img
+                        src={JOB_SHOTS[job.company]}
+                        alt={locale === 'en' ? `Screen of ${job.company}` : `Tela do ${job.company}`}
+                        width="1440"
+                        height="900"
+                        loading="lazy"
+                        decoding="async"
+                        className="mt-6 aspect-[16/10] w-full object-cover object-top"
+                      />
+                    )}
                     <ul className="mt-5 grid gap-3">
                       {job.bullets.map((b) => (
-                        <li key={b} className="relative pl-5 text-base leading-relaxed text-foreground/80">
-                          <span aria-hidden="true" className="absolute top-[0.7em] left-0 h-px w-2.5 bg-primary/70" />
+                        <li key={b} className="relative pl-5 text-body text-foreground/85">
+                          <span aria-hidden="true" className="absolute top-[0.65em] left-0 size-1.5 rounded-full bg-primary" />
                           {b}
                         </li>
                       ))}
                     </ul>
-                  </GlassCard>
+                  </div>
                 </Reveal>
               ))}
             </ol>
           </section>
 
           {/* Formação + idiomas lado a lado */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-10">
             <Reveal>
-              <GlassCard as="section" aria-labelledby="education-heading" className="h-full">
-                <h2 id="education-heading" className="text-sm font-semibold text-muted-foreground">
+              <section aria-labelledby="education-heading" className="h-full">
+                <h2 id="education-heading" className="text-lead text-foreground">
                   {h.education}
                 </h2>
-                <p className="mt-4 text-xl leading-snug font-semibold tracking-tight">{t.education.degree}</p>
-                <p className="mt-2 text-base text-primary">{t.education.school}</p>
-                <p className="mt-1 text-base text-foreground/75">{t.education.note}</p>
-              </GlassCard>
+                <p className="mt-4 text-body font-semibold text-foreground">{t.education.degree}</p>
+                <p className="mt-2 text-body text-foreground/85">{t.education.school}</p>
+                <p className="mt-1 text-body text-muted-foreground">{t.education.note}</p>
+              </section>
             </Reveal>
             <Reveal delay={0.07}>
-              <GlassCard as="section" aria-labelledby="languages-heading" className="h-full">
-                <h2 id="languages-heading" className="text-sm font-semibold text-muted-foreground">
+              <section aria-labelledby="languages-heading" className="h-full">
+                <h2 id="languages-heading" className="text-lead text-foreground">
                   {h.languages}
                 </h2>
                 <ul className="mt-4 grid gap-4">
                   {t.languages.map((lang) => (
                     <li key={lang.name}>
-                      <p className="flex flex-wrap items-center gap-2 text-lg font-semibold tracking-tight">
+                      <p className="flex flex-wrap items-center gap-3 text-body font-semibold text-foreground">
                         {lang.name}
                         {lang.level && <Badge variant="signal">{lang.level}</Badge>}
                       </p>
-                      <p className="mt-1 text-base leading-relaxed text-foreground/75">{lang.text}</p>
+                      <p className="mt-1 text-body text-foreground/85">{lang.text}</p>
                     </li>
                   ))}
                 </ul>
-              </GlassCard>
+              </section>
             </Reveal>
           </div>
 
@@ -370,15 +398,15 @@ export default function About() {
             <SectionTitle id="courses-heading">
               {h.courses} <span className="text-muted-foreground tabular-nums">({t.courses.length})</span>
             </SectionTitle>
-            <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <ul className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
               {t.courses.map((course, i) => (
                 <Reveal as="li" key={course.name} delay={(i % 2) * 0.05}>
-                  <div className="glass-inset flex h-full items-start justify-between gap-4 rounded-xl p-5">
+                  <div className="flex h-full items-start justify-between gap-4">
                     <div>
-                      <p className="text-base leading-snug font-medium text-foreground">{course.name}</p>
-                      <p className="mt-1 text-sm text-muted-foreground">{course.org}</p>
+                      <p className="text-body text-foreground">{course.name}</p>
+                      <p className="mt-1 text-small text-muted-foreground">{course.org}</p>
                     </div>
-                    <span className="shrink-0 text-sm font-semibold text-primary tabular-nums">{course.year}</span>
+                    <span className="shrink-0 text-small text-muted-foreground tabular-nums">{course.year}</span>
                   </div>
                 </Reveal>
               ))}
@@ -392,8 +420,8 @@ export default function About() {
               <dl className="mt-8 grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2">
                 {t.stackDetails.map((item) => (
                   <div key={item.name}>
-                    <dt className="text-lg font-semibold tracking-tight text-foreground">{item.name}</dt>
-                    <dd className="mt-0.5 text-base text-muted-foreground">{item.desc}</dd>
+                    <dt className="text-body font-semibold text-foreground">{item.name}</dt>
+                    <dd className="mt-0.5 text-body text-muted-foreground">{item.desc}</dd>
                   </div>
                 ))}
               </dl>
