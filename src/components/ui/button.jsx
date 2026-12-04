@@ -2,27 +2,27 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
-// Botões do site: sempre pílula. O primário é a única superfície cheia
-// com o acento; o secundário é vidro.
+// Botões do site: sempre pílula, cor chapada. O primário é a única peça
+// cheia com o acento; o secundário é um degrau de tom acima do fundo.
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap outline-none select-none transition-[transform,background-color,color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap outline-none select-none transition-[transform,background-color,color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] hover:bg-primary-hover hover:-translate-y-px",
+          "bg-primary font-semibold text-primary-foreground hover:bg-primary-hover hover:-translate-y-px",
         secondary:
-          "glass text-foreground hover:bg-white/10 hover:-translate-y-px",
+          "bg-surface-2 text-foreground hover:bg-[#333333] hover:-translate-y-px",
         outline:
-          "border border-primary/35 text-primary hover:bg-primary/10 hover:border-primary/60",
+          "bg-surface text-foreground hover:bg-surface-2",
         ghost:
-          "text-muted-foreground hover:text-foreground hover:bg-white/6",
+          "text-muted-foreground hover:text-foreground hover:bg-surface-2",
         link: "rounded-none px-0 text-primary underline-offset-4 hover:underline",
       },
       size: {
-        sm: "h-9 px-4 text-sm",
-        md: "h-11 px-5 text-sm",
-        lg: "h-12 px-6 text-base",
+        sm: "h-9 px-4 text-small",
+        md: "h-11 px-5 text-small",
+        lg: "h-12 px-6 text-body",
         icon: "size-10",
       },
     },

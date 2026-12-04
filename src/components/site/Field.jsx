@@ -34,7 +34,7 @@ export default function Field({ label, error, icon, className = '', wrapperClass
         />
       </div>
       {error && (
-        <p id={errorId} role="alert" className="text-sm text-destructive">
+        <p id={errorId} role="alert" className="text-small text-destructive">
           {error}
         </p>
       )}

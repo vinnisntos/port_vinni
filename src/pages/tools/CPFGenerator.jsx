@@ -65,7 +65,7 @@ export default function CPFGenerator() {
       <Card>
         <div className="space-y-6">
           <div>
-            <label className="mb-3 block text-sm font-medium text-muted-foreground">
+            <label className="mb-3 block text-small font-medium text-muted-foreground">
               Gerar CPF
             </label>
             <Button
@@ -80,7 +80,7 @@ export default function CPFGenerator() {
           {cpf && (
             <div className="glass-inset rounded-xl p-5">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium text-primary">
+                <span className="text-small font-medium text-primary">
                   CPF Gerado
                 </span>
                 <button
@@ -96,10 +96,10 @@ export default function CPFGenerator() {
                   )}
                 </button>
               </div>
-              <p className="text-2xl font-mono text-foreground tracking-wider">
+              <p className="text-lead text-foreground tabular-nums">
                 {cpf}
               </p>
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="mt-2 text-small text-muted-foreground">
                 CPF formatado com dígitos verificadores válidos
               </p>
             </div>
@@ -126,10 +126,10 @@ export default function CPFGenerator() {
           {validation && (
             <div
               role="status"
-              className={`p-4 border rounded-xl flex items-center gap-3 ${
+              className={`p-4 flex items-center gap-3 ${
                 validation.valid
-                  ? 'bg-primary/[0.08] border-primary/30 text-primary'
-                  : 'bg-destructive/[0.08] border-destructive/30 text-destructive'
+                  ? 'bg-primary/[0.08] text-primary'
+                  : 'bg-destructive/[0.08] text-destructive'
               }`}
             >
               {validation.valid ? (
@@ -137,32 +137,32 @@ export default function CPFGenerator() {
               ) : (
                 <IdentificationCard className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
               )}
-              <span className="text-sm font-medium">{validation.message}</span>
+              <span className="text-small font-medium">{validation.message}</span>
             </div>
           )}
         </div>
       </Card>
 
       <Card className="mt-6">
-        <h2 className="mb-4 text-xl font-semibold tracking-tight">
+        <h2 className="mb-4 text-lead font-semibold">
           Sobre o algoritmo
         </h2>
-        <ul className="grid max-w-[60ch] gap-3 text-base leading-relaxed text-foreground/80">
+        <ul className="grid max-w-[60ch] gap-3 text-body leading-relaxed text-foreground/80">
           <li className="flex items-start gap-3">
-            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
+            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
             Utiliza o algoritmo oficial de dígitos verificadores da Receita
             Federal
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
+            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
             CPFs gerados são matematicamente válidos, mas não cadastrados
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
+            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
             Ideal para testes de software e ambientes de desenvolvimento
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
+            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
             Não armazena ou envia dados para servidores externos
           </li>
         </ul>

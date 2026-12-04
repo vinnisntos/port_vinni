@@ -109,15 +109,15 @@ export const aboutEn = {
   social: { github: 'GitHub', linkedin: 'LinkedIn' },
 
   sectionHeadings: {
-    history: 'My Story',
-    workProfile: 'How I Work',
+    history: 'My story',
+    workProfile: 'How I work',
     growth: 'Still improving',
-    skills: 'Technical Skills',
-    experience: 'Professional Experience',
+    skills: 'Technical skills',
+    experience: 'Professional experience',
     education: 'Education',
-    courses: 'Courses & Certifications',
+    courses: 'Courses & certifications',
     languages: 'Languages',
-    stack: 'How I Built This Portfolio',
+    stack: 'How I built this portfolio',
   },
 
   workProfile: {
