@@ -1,0 +1,49 @@
+name: Deploy
+
+# A cada push na main, gera o site (vite build + prerender) e publica na VPS
+# (Oracle Cloud). A chave de DEPLOY_SSH_KEY só consegue rodar
+# /usr/local/bin/deploy-portfolio (command= + restrict no authorized_keys),
+# que recebe o dist/ em tar.gz, guarda backup dos 3 últimos e volta o backup
+# se a home não responder.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Publicar na VPS
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          tar -czf - -C dist . | ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes ubuntu@146.235.38.173
+
+      - name: Verificar site
+        run: |
+          curl -fsS -o /dev/null https://vinnisantos.com.br/
+          curl -fsS -o /dev/null https://vinnisantos.com.br/projects
+          curl -fsS -o /dev/null https://vinnisantos.com.br/tools
