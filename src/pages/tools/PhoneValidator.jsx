@@ -88,10 +88,10 @@ export default function PhoneValidator() {
           {result && (
             <div
               role="status"
-              className={`p-4 flex items-center gap-3 ${
+              className={`p-4 border rounded-xl flex items-center gap-3 ${
                 result.valid
-                  ? 'bg-primary/[0.08] text-primary'
-                  : 'bg-destructive/[0.08] text-destructive'
+                  ? 'bg-primary/[0.08] border-primary/30 text-primary'
+                  : 'bg-destructive/[0.08] border-destructive/30 text-destructive'
               }`}
             >
               {result.valid ? (
@@ -106,9 +106,9 @@ export default function PhoneValidator() {
                 />
               )}
               <div>
-                <p className="text-small font-medium">{result.message}</p>
+                <p className="text-sm font-medium">{result.message}</p>
                 {result.type && (
-                  <p className="text-small text-muted-foreground mt-1 flex items-center gap-1">
+                  <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
                     <DeviceMobile aria-hidden="true" /> Tipo: {result.type}
                   </p>
                 )}
@@ -119,24 +119,24 @@ export default function PhoneValidator() {
       </Card>
 
       <Card className="mt-6">
-        <h2 className="mb-4 text-lead font-semibold">
+        <h2 className="mb-4 text-xl font-semibold tracking-tight">
           Regras de validação
         </h2>
-        <ul className="grid max-w-[60ch] gap-3 text-body leading-relaxed text-foreground/80">
+        <ul className="grid max-w-[60ch] gap-3 text-base leading-relaxed text-foreground/80">
           <li className="flex items-start gap-3">
-            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
             <strong>Celular:</strong> 11 dígitos, começando com 9 após o DDD
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
             <strong>Fixo:</strong> 10 dígitos, primeiros dígitos entre 2-5
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
             DDD válido: 11 a 99 (todos os DDDs brasileiros)
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
             Formatação automática no padrão (XX) XXXXX-XXXX
           </li>
         </ul>

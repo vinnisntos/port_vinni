@@ -1,15 +1,39 @@
+import { useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * Painel do site: um degrau de tom acima do fundo, canto reto, sem borda,
- * sem sombra e sem desfoque. O nome ficou por compatibilidade com as páginas
- * que já o usam; `spotlight` é aceito e ignorado (o brilho sob o cursor saiu
- * com a direção nova).
+ * Painel de vidro do site. Com `spotlight`, a borda acende sob o cursor:
+ * a posição vai direto para variáveis CSS no elemento (sem estado React,
+ * então nada re-renderiza enquanto o mouse se move).
  */
-// eslint-disable-next-line no-unused-vars
-export default function GlassCard({ children, className = '', spotlight = false, as: Tag = 'div', ...props }) {
+export default function GlassCard({
+  children,
+  className = '',
+  spotlight = false,
+  as: Tag = 'div',
+  ...props
+}) {
+  const ref = useRef(null);
+
+  const handlePointerMove = (event) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    el.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  };
+
   return (
-    <Tag className={cn('bg-surface p-6 md:p-8', className)} {...props}>
+    <Tag
+      ref={ref}
+      onPointerMove={spotlight ? handlePointerMove : undefined}
+      className={cn(
+        'glass rounded-[var(--radius-panel)] p-6 md:p-8',
+        spotlight && 'spotlight',
+        className
+      )}
+      {...props}
+    >
       {children}
     </Tag>
   );

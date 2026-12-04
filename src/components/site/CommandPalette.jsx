@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/command';
 import { emit, on } from '@/lib/events';
 import { downloadResume, openExternal, GITHUB, LINKEDIN } from '@/lib/actions';
+import { scrollToElement } from '@/lib/scroll';
 import { paletteContent } from '../../content/terminal';
 import { toolsPt, toolsEn } from '../../content/tools';
 import { useLocale, getLocalizedPath } from '../../hooks/useLocale';
@@ -71,8 +72,14 @@ export default function CommandPalette({ defaultOpen = false }) {
     { label: t.pages.about, icon: User, to: en ? '/en/about' : '/about' },
   ];
 
-  // O terminal abre numa janela própria (TerminalHost), em qualquer página.
-  const openTerminal = () => emit('terminal:open');
+  const openTerminal = () => {
+    if (pathname !== home) navigate(home);
+    // espera a home montar o console antes de pedir a aba do terminal
+    setTimeout(() => {
+      scrollToElement(document.getElementById('console'), { center: true });
+      emit('terminal:open');
+    }, pathname === home ? 0 : 400);
+  };
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen} title={t.title} description={t.description} closeLabel={t.close}>

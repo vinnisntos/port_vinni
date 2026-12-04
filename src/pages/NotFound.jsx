@@ -48,14 +48,14 @@ export default function NotFound() {
       />
       <Reveal className="w-full max-w-3xl">
       <GlassCard className="w-full p-8 md:p-14">
-        <p aria-hidden="true" className="text-[clamp(6rem,20vw,12rem)] leading-none tracking-[-0.04em] text-primary">
+        <p aria-hidden="true" className="font-mono text-[clamp(6rem,20vw,12rem)] leading-none font-bold tracking-[-0.06em] text-primary">
           <ScrambleText text="404" duration={700} />
         </p>
-        <h1 className="mt-4 text-head font-semibold tracking-[-0.035em] md:text-head">{t.title}</h1>
-        <p className="mt-4 text-body text-muted-foreground">{t.text}</p>
+        <h1 className="mt-4 text-4xl font-bold tracking-[-0.035em] md:text-5xl">{t.title}</h1>
+        <p className="mt-4 text-lg text-muted-foreground">{t.text}</p>
 
         {/* O "stack trace" da rota que não existe */}
-        <pre className="glass-inset mt-8 overflow-x-auto p-5 text-small leading-relaxed">
+        <pre className="glass-inset mt-8 overflow-x-auto rounded-xl p-5 font-mono text-sm leading-relaxed">
           <span className="text-destructive">
             {t.error} <span className="text-[var(--syntax-string)]">&quot;{pathname}&quot;</span>
           </span>
@@ -82,7 +82,7 @@ export default function NotFound() {
           <Button size="lg" variant="secondary" onClick={() => emit('palette:open')}>
             <MagnifyingGlass weight="bold" aria-hidden="true" />
             {t.search}
-            <kbd className="rounded-full bg-white/8 px-2 py-0.5 font-mono text-small">Ctrl K</kbd>
+            <kbd className="rounded-full bg-white/8 px-2 py-0.5 font-mono text-xs">Ctrl K</kbd>
           </Button>
         </div>
       </GlassCard>

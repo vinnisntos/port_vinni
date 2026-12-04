@@ -3,6 +3,7 @@ import { ArrowUpRight, GithubLogo } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { slugify } from '@/lib/utils';
+import GlassCard from '../components/site/GlassCard';
 import PageHeader from '../components/site/PageHeader';
 import Reveal from '../components/site/Reveal';
 import BrowserFrame from '../components/site/BrowserFrame';
@@ -35,7 +36,6 @@ function projectsSchema(t, path, locale) {
               description: project.kind,
               applicationCategory: 'BusinessApplication',
               operatingSystem: 'Web',
-              ...project.schema,
               author: { '@id': PERSON_ID },
               ...(project.links.site ? { url: project.links.site } : {}),
               ...(project.links.repo ? { codeRepository: project.links.repo } : {}),
@@ -53,26 +53,29 @@ function projectsSchema(t, path, locale) {
 
 function CaseStudy({ project, labels, shotAlt }) {
   return (
-    <article
+    <GlassCard
+      as="article"
       id={slugify(project.name)}
       aria-labelledby={`${slugify(project.name)}-title`}
-      className="scroll-mt-28"
+      className="scroll-mt-28 p-5 md:p-10"
     >
-      {/* O nome ocupa a largura toda: nomes longos não quebram em três linhas */}
-      <div className="mb-10 flex flex-wrap items-baseline gap-x-6 gap-y-3">
-        <h2 id={`${slugify(project.name)}-title`} className="text-head leading-none">
-          {project.name}
-        </h2>
-        <Badge variant="signal">{project.status}</Badge>
-      </div>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Identidade do projeto: fica presa ao topo enquanto as decisões rolam */}
         <header className="lg:col-span-5">
           <div className="flex flex-col gap-5 lg:sticky lg:top-28">
-            <p className="text-lead text-foreground">{project.kind}</p>
-            <p className="text-body text-muted-foreground">{project.role}</p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              <h2
+                id={`${slugify(project.name)}-title`}
+                className="text-4xl leading-none font-bold tracking-[-0.035em] md:text-5xl"
+              >
+                {project.name}
+              </h2>
+              <Badge variant="signal">{project.status}</Badge>
+            </div>
+            <p className="text-lg leading-relaxed text-foreground/85">{project.kind}</p>
+            <p className="text-sm text-muted-foreground">{project.role}</p>
 
-            <ul className="flex flex-wrap gap-x-4 gap-y-1" aria-label="Stack">
+            <ul className="flex flex-wrap gap-2" aria-label="Stack">
               {project.stack.map((tech) => (
                 <li key={tech}>
                   <Badge>{tech}</Badge>
@@ -81,7 +84,7 @@ function CaseStudy({ project, labels, shotAlt }) {
             </ul>
 
             {project.image && (
-              <BrowserFrame src={project.image} alt={project.imageAlt ?? shotAlt(project.name)} url={project.links.site} className="mt-2" />
+              <BrowserFrame src={project.image} alt={shotAlt(project.name)} url={project.links.site} className="mt-2" />
             )}
 
             {(project.links.site || project.links.repo) && (
@@ -89,7 +92,7 @@ function CaseStudy({ project, labels, shotAlt }) {
                 {project.links.site && (
                   <Button asChild size="sm">
                     <a href={project.links.site} target="_blank" rel="noopener noreferrer">
-                      {project.links.siteLabel ?? labels.site}
+                      {labels.site}
                       <ArrowUpRight weight="bold" aria-hidden="true" />
                     </a>
                   </Button>
@@ -109,32 +112,31 @@ function CaseStudy({ project, labels, shotAlt }) {
 
         <div className="flex flex-col gap-10 lg:col-span-7">
           <section>
-            <h3 className="text-lead text-foreground">{labels.context}</h3>
-            <p className="mt-3 text-body text-foreground">{project.context}</p>
+            <h3 className="text-sm font-semibold text-muted-foreground">{labels.context}</h3>
+            <p className="mt-3 text-xl leading-relaxed text-foreground md:text-2xl md:leading-snug">{project.context}</p>
           </section>
 
           <section>
-            <h3 className="text-lead text-foreground">{labels.decisions}</h3>
-            {/* Sem caixas: o espaço separa uma decisão da outra */}
-            <ol className="mt-6 grid gap-8">
+            <h3 className="text-sm font-semibold text-muted-foreground">{labels.decisions}</h3>
+            <ol className="mt-4 grid gap-3">
               {project.decisions.map((decision) => (
-                <li key={decision.title}>
-                  <h4 className="text-body font-semibold text-foreground">{decision.title}</h4>
-                  <p className="mt-2 text-body text-foreground/85">{decision.text}</p>
+                <li key={decision.title} className="glass-inset rounded-xl p-5 md:p-6">
+                  <h4 className="text-lg font-semibold tracking-tight text-foreground">{decision.title}</h4>
+                  <p className="mt-2 text-base leading-relaxed text-foreground/75">{decision.text}</p>
                 </li>
               ))}
             </ol>
           </section>
 
           {project.debt && (
-            <section className="bg-surface p-6 md:p-8">
-              <h3 className="text-lead text-foreground">{labels.debt}</h3>
-              <p className="mt-3 text-body text-foreground/85">{project.debt}</p>
+            <section className="rounded-xl bg-primary/[0.07] p-5 ring-1 ring-primary/20 ring-inset md:p-6">
+              <h3 className="text-sm font-semibold text-primary">{labels.debt}</h3>
+              <p className="mt-2 text-base leading-relaxed text-foreground/85">{project.debt}</p>
             </section>
           )}
         </div>
       </div>
-    </article>
+    </GlassCard>
   );
 }
 
@@ -164,19 +166,21 @@ export default function Projects() {
       {/* Abertura + princípios */}
       <section aria-labelledby="principles-heading" className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
-          <p className="text-lead text-foreground">{t.intro}</p>
+          <p className="text-2xl leading-snug font-medium tracking-tight text-foreground md:text-3xl">{t.intro}</p>
         </Reveal>
         <div className="lg:col-span-7">
           <Reveal>
-            <h2 id="principles-heading" className="text-lead text-foreground">
+            <h2 id="principles-heading" className="text-sm font-semibold text-muted-foreground">
               {t.principlesTitle}
             </h2>
           </Reveal>
-          <ul className="mt-8 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2">
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {t.principles.map((item, i) => (
               <Reveal as="li" key={item.title} delay={0.06 + i * 0.06}>
-                <h3 className="text-body font-semibold text-foreground">{item.title}</h3>
-                <p className="mt-2 text-body text-foreground/85">{item.text}</p>
+                <GlassCard spotlight className="h-full p-6">
+                  <h3 className="text-lg font-semibold tracking-tight">{item.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-foreground/75">{item.text}</p>
+                </GlassCard>
               </Reveal>
             ))}
           </ul>
@@ -184,7 +188,7 @@ export default function Projects() {
       </section>
 
       {/* Estudos de caso */}
-      <div className="mt-40 flex flex-col gap-40 md:mt-56 md:gap-56">
+      <div className="mt-24 flex flex-col gap-6 md:mt-32">
         {t.projects.map((project) => (
           <Reveal key={project.name} y={32}>
             <CaseStudy project={project} labels={t.labels} shotAlt={shotAlt} />

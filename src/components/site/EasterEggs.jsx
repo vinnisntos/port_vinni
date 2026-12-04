@@ -15,7 +15,7 @@ function greetDevelopers() {
   if (greeted) return;
   greeted = true;
   const big = 'font: 700 28px/1.2 "Geist Variable", system-ui; color: #4ea8ff;';
-  const body = 'font: 14px/1.6 "Geist Mono Variable", monospace; color: #93a3bc;'; // taste-skill-ignore: mensagem do console do navegador
+  const body = 'font: 14px/1.6 "Geist Mono Variable", monospace; color: #93a3bc;';
   console.log('%c< vinnicius santos />', big);
   console.log(
     '%cOlá, dev curioso(a). O código está em github.com/vinnisntos/port_vinni\n' +
@@ -113,8 +113,8 @@ export default function EasterEggs() {
                 <Trophy className="size-5" weight="duotone" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-small font-medium text-primary">{toast.title}</p>
-                <p className="mt-0.5 text-small text-foreground/85">{toast.text}</p>
+                <p className="font-mono text-sm font-medium text-primary">{toast.title}</p>
+                <p className="mt-0.5 text-sm text-foreground/85">{toast.text}</p>
                 {toast.action && (
                   <button
                     type="button"
@@ -122,7 +122,7 @@ export default function EasterEggs() {
                       toast.action.run();
                       setToast(null);
                     }}
-                    className="mt-2 rounded-md bg-primary px-3 py-1 text-small font-medium text-primary-foreground hover:bg-primary-hover"
+                    className="mt-2 rounded-md bg-primary px-3 py-1 font-mono text-xs font-medium text-primary-foreground hover:bg-primary-hover"
                   >
                     {toast.action.label}
                   </button>

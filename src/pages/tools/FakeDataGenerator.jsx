@@ -12,7 +12,7 @@ function Field({ icon: Icon, label, value, field, copiedField, onCopy }) {
   return (
     <div className="p-3 glass-inset rounded-xl">
       <div className="flex items-center justify-between mb-1">
-        <span className="text-small text-muted-foreground flex items-center gap-2">
+        <span className="text-sm text-muted-foreground flex items-center gap-2">
           <Icon className="text-primary w-3 h-3" aria-hidden="true" /> {label}
         </span>
         {value && (
@@ -30,7 +30,7 @@ function Field({ icon: Icon, label, value, field, copiedField, onCopy }) {
           </button>
         )}
       </div>
-      <p className="text-foreground text-small tabular-nums">{value || '-'}</p>
+      <p className="text-foreground text-sm font-mono">{value || '-'}</p>
     </div>
   );
 }
@@ -120,11 +120,11 @@ Nascimento: ${data.birthDate}`;
               <div className="glass-inset rounded-xl p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <User className="text-primary" aria-hidden="true" />
-                  <span className="text-small font-medium text-primary">
+                  <span className="text-sm font-medium text-primary">
                     Perfil Gerado
                   </span>
                 </div>
-                <p className="text-lead text-foreground font-semibold">{data.name}</p>
+                <p className="text-xl text-foreground font-semibold">{data.name}</p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -144,7 +144,7 @@ Nascimento: ${data.birthDate}`;
                 className="w-16 h-16 text-muted-foreground/40 mx-auto mb-4"
                 aria-hidden="true"
               />
-              <p className="text-muted-foreground text-small">
+              <p className="text-muted-foreground text-sm">
                 Clique em &quot;Gerar Dados&quot; para criar um perfil completo
               </p>
             </div>
@@ -153,28 +153,28 @@ Nascimento: ${data.birthDate}`;
       </Card>
 
       <Card className="mt-6">
-        <h2 className="mb-4 text-lead font-semibold">
+        <h2 className="mb-4 text-xl font-semibold tracking-tight">
           Casos de uso
         </h2>
-        <ul className="grid max-w-[60ch] gap-3 text-body leading-relaxed text-foreground/80">
+        <ul className="grid max-w-[60ch] gap-3 text-base leading-relaxed text-foreground/80">
           <li className="flex items-start gap-3">
-            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
             Preencher formulários de teste durante desenvolvimento
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
             Popular bancos de dados de ambiente de staging
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
             Testar validações de formulário e máscaras de input
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
             Demonstrações e apresentações de funcionalidades
           </li>
           <li className="flex items-start gap-3">
-            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span className="mt-[0.7em] h-px w-2.5 shrink-0 bg-primary/70" aria-hidden="true" />
             <strong>Atenção:</strong> Dados são fictícios, não use em produção
           </li>
         </ul>

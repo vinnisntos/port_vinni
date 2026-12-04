@@ -1,12 +1,5 @@
 import { clsx } from 'clsx';
-import { extendTailwindMerge } from 'tailwind-merge';
-
-// Os cinco tamanhos de texto do tema (--text-small ... --text-display). Sem
-// isso o tailwind-merge acha que `text-small` é uma cor e o descarta quando
-// aparece junto de `text-foreground`.
-const twMerge = extendTailwindMerge({
-  extend: { theme: { text: ['small', 'body', 'lead', 'head', 'display'] } },
-});
+import { twMerge } from 'tailwind-merge';
 
 export function cn(...inputs) {
   return twMerge(clsx(inputs));

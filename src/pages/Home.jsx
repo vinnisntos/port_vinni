@@ -1,57 +1,33 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ArrowRight, ArrowUpRight, DownloadSimple } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
-import { cn, slugify } from '@/lib/utils';
+import { Badge } from '@/components/ui/badge';
+import { slugify } from '@/lib/utils';
+import GlassCard from '../components/site/GlassCard';
 import Reveal from '../components/site/Reveal';
+import ScrambleText from '../components/site/ScrambleText';
+import HeroConsole from '../components/site/HeroConsole';
+import StackMarquee from '../components/site/StackMarquee';
 import LiveGenerator from '../components/site/LiveGenerator';
+import ScrollReveal from '../components/reactbits/ScrollReveal/ScrollReveal';
+import Magnet from '../components/reactbits/Magnet/Magnet';
 import Seo from '../components/Seo';
 import { itemListSchema, personNode, PERSON_ID } from '../utils/seo';
 import { projectsContent } from '../content/projects';
 import { toolsPt, toolsEn } from '../content/tools';
 import { homeContent } from '../content/home';
-import { aboutPt } from '../content/about.pt';
 import { useLocale, getLocalizedPath } from '../hooks/useLocale';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const SITE_URL = 'https://vinnisantos.com.br';
-const LINKEDIN = 'https://www.linkedin.com/in/vinnisantos';
-const GITHUB = 'https://github.com/vinnisntos';
 
-/*
- * A ideia da página: as telas reais dos sistemas em produção são as peças
- * acesas de uma sala escura. A faixa do hero é a vitrine (arraste para o
- * lado); o resto da página anda devagar por elas.
- */
-
-// Faixa do hero: capturas dos sistemas no ar (public/strip), em alturas iguais
-// e larguras naturais. `who` é o projeto; `what` diz de que tela se trata.
-const FRAMES = [
-  { src: '/strip/agenda-hero.webp', w: 862, who: 'Agenda Osvair', what: { pt: 'reserva de corrida', en: 'ride booking' } },
-  { src: '/strip/pendurai-pdv.webp', w: 1131, who: 'PendurAi', what: { pt: 'frente de caixa', en: 'checkout screen' } },
-  { src: '/strip/lifeos-home.webp', w: 1024, who: 'Life OS', what: { pt: 'página inicial', en: 'homepage' } },
-  { src: '/strip/carpina.webp', w: 1024, who: 'Carpina', what: { pt: 'jogo feito na Godot', en: 'a game built in Godot' } },
-  { src: '/strip/pendurai-home.webp', w: 1024, who: 'PendurAi', what: { pt: 'página inicial', en: 'homepage' } },
-  { src: '/strip/lifeos-headline.webp', w: 1690, who: 'Life OS', what: { pt: 'o título da página inicial', en: 'the homepage headline' } },
-  { src: '/strip/agenda-steps.webp', w: 674, who: 'Agenda Osvair', what: { pt: 'os três passos da reserva', en: 'the three booking steps' } },
-  { src: '/strip/pendurai-tall.webp', w: 731, who: 'PendurAi', what: { pt: 'caixa, estoque e fiado', en: 'till, stock and tabs' } },
-  { src: '/strip/agenda-home.webp', w: 1024, who: 'Agenda Osvair', what: { pt: 'página inicial', en: 'homepage' } },
-];
-const FRAME_H = 640;
-
-// A posição do cartão anda uma coluna por destaque: a sequência está na posição.
-const CARD_COLUMN = ['md:col-start-2', 'md:col-start-3', 'md:col-start-4'];
-
-// Destaques em close-up: o detalhe ocupa a tela, o cartão mostra o todo.
-const SHOWCASE = [
-  { name: 'PendurAi', closeup: '/closeup/pendurai.webp', size: [1520, 900], whole: '/strip/pendurai-home.webp' },
-  { name: 'Life OS', closeup: '/closeup/lifeos.webp', size: [2400, 1083], whole: '/strip/lifeos-home.webp' },
-  { name: 'Agenda Osvair', closeup: '/closeup/agenda.webp', size: [2400, 1500], whole: '/strip/agenda-home.webp' },
-];
+// Projetos da pilha: os que têm sistema público para mostrar em imagem.
+const FEATURED = ['PendurAi', 'Life OS', 'Agenda Osvair'];
 
 function homeSchema(locale, path, tools) {
   const toolList = itemListSchema({
@@ -82,572 +58,126 @@ function homeSchema(locale, path, tools) {
   };
 }
 
-/* -------------------------------------------------------------------------
-   Hero: a faixa acesa no meio de um campo escuro
-   ------------------------------------------------------------------------- */
-function Strip({ locale, label }) {
-  const strip = useRef(null);
-  const [lit, setLit] = useState(1);
+function Hero({ t, projectsHref, locale }) {
+  const heroRef = useRef(null);
 
-  // Acende a peça mais perto do centro da faixa.
-  useEffect(() => {
-    const el = strip.current;
-    if (!el) return undefined;
-    const frames = [...el.children];
-
-    const update = () => {
-      const center = el.scrollLeft + el.clientWidth / 2;
-      let best = 0;
-      let bestDistance = Infinity;
-      frames.forEach((frame, i) => {
-        const distance = Math.abs(frame.offsetLeft + frame.offsetWidth / 2 - center);
-        if (distance < bestDistance) {
-          bestDistance = distance;
-          best = i;
-        }
-      });
-      setLit(best);
-    };
-
-    // Começa com a segunda peça no centro: a primeira e a última aparecem
-    // cortadas pelas bordas, e a fileira mostra que continua.
-    const second = frames[1];
-    if (second) el.scrollLeft = second.offsetLeft + second.offsetWidth / 2 - el.clientWidth / 2;
-    update();
-
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
-    };
-    el.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      el.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
-
-  // Arrastar com o mouse (no toque, a rolagem nativa já faz isso).
-  useEffect(() => {
-    const el = strip.current;
-    if (!el || !window.matchMedia('(pointer: fine)').matches) return undefined;
-    let startX = 0;
-    let startScroll = 0;
-    let dragging = false;
-
-    const down = (event) => {
-      dragging = true;
-      startX = event.clientX;
-      startScroll = el.scrollLeft;
-      el.classList.add('is-dragging');
-    };
-    const move = (event) => {
-      if (!dragging) return;
-      el.scrollLeft = startScroll - (event.clientX - startX);
-    };
-    const up = () => {
-      if (!dragging) return;
-      dragging = false;
-      el.classList.remove('is-dragging');
-      // Devolve o snap: a peça mais perto do centro se encaixa.
-      const target = [...el.children].reduce((best, frame) => {
-        const offset = frame.offsetLeft + frame.offsetWidth / 2 - el.clientWidth / 2;
-        return Math.abs(offset - el.scrollLeft) < Math.abs(best - el.scrollLeft) ? offset : best;
-      }, Infinity);
-      el.scrollTo({ left: target, behavior: 'smooth' });
-    };
-
-    el.addEventListener('pointerdown', down);
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', up);
-    return () => {
-      el.removeEventListener('pointerdown', down);
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', up);
-    };
-  }, []);
-
-  // Entrada: as peças sobem uma a uma.
+  // Saída do hero: enquanto a seção rola para fora, o texto sobe e apaga e o
+  // console afunda um pouco, em velocidades diferentes (profundidade).
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.strip__frame', { y: 32, opacity: 0, duration: 1.1, stagger: 0.07, ease: 'expo.out', clearProps: 'transform,opacity' });
+      mm.add('(prefers-reduced-motion: no-preference) and (min-width: 1024px)', () => {
+        const scrollTrigger = { trigger: heroRef.current, start: 'top top', end: 'bottom top', scrub: true };
+        gsap.to('[data-hero-copy]', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger });
+        gsap.to('[data-hero-console]', { yPercent: 10, scale: 0.92, opacity: 0.35, ease: 'none', scrollTrigger });
       });
     },
-    { scope: strip }
+    { scope: heroRef }
   );
-
-  const current = FRAMES[lit];
-
   return (
-    <div>
-      <div
-        ref={strip}
-        role="region"
-        aria-label={label}
-        tabIndex={0}
-        className="strip h-[46svh] md:h-[56svh]"
-      >
-        {FRAMES.map((frame, i) => (
-          <figure key={frame.src} className={cn('strip__frame h-full', i === lit && 'is-lit')}>
-            <img
-              src={frame.src}
-              alt={`${frame.who}: ${frame.what[locale]}`}
-              width={frame.w}
-              height={FRAME_H}
-              draggable="false"
-              loading={i < 4 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-          </figure>
-        ))}
-      </div>
-      <p className="mt-4 px-4 text-small text-muted-foreground md:px-8" aria-hidden="true">
-        <span className="text-foreground">{current.who}</span> · {current.what[locale]}
-      </p>
-    </div>
-  );
-}
+    <section
+      ref={heroRef}
+      className="grid min-h-[100dvh] grid-cols-1 items-center gap-12 pt-28 pb-12 lg:grid-cols-12 lg:gap-10 lg:pt-24"
+    >
+      <div data-hero-copy className="lg:col-span-6">
+        {/* O único rótulo do hero: um prompt de shell, o "comando" que gera o nome abaixo */}
+        {/* As peças do hero (data-assemble) são colocadas pelos cursores na abertura */}
+        <p data-assemble className="mb-6 font-mono text-sm text-muted-foreground md:text-base">
+          <span className="text-[var(--syntax-string)]">~/vinnicius</span>
+          <span className="text-primary"> $ </span>
+          whoami
+        </p>
+        <h1 data-assemble className="text-[clamp(3.4rem,7.2vw,6.6rem)] leading-[0.9] font-bold tracking-[-0.05em] text-foreground">
+          <ScrambleText text="Vinnicius" className="block" />
+          <span className="flex items-end gap-[0.06em]">
+            <ScrambleText text="Santos" startDelay={350} />
+            <span aria-hidden="true" className="caret mb-[0.12em] inline-block h-[0.72em] w-[0.09em] bg-primary" />
+          </span>
+        </h1>
 
-function Hero({ t, locale, projectsHref }) {
-  return (
-    <section className="-mx-4 flex min-h-[100svh] flex-col justify-between pt-[14svh] pb-10 md:-mx-8 md:pt-[11svh]">
-      <Strip locale={locale} label={t.stripLabel} />
+        <p data-assemble className="mt-8 max-w-[34rem] text-lg leading-relaxed text-foreground/80 md:text-xl">
+          {t.heroLead}
+        </p>
 
-      <div className="mt-10 grid items-end gap-8 px-4 md:px-8 lg:grid-cols-[1fr_auto]">
-        <Reveal>
-          <h1 className="max-w-[36ch] text-lead text-foreground">{t.heroTitle}</h1>
-          <p className="mt-3 max-w-[52ch] text-body text-foreground/85">{t.heroLead}</p>
-        </Reveal>
-        <Reveal delay={0.08} className="flex flex-wrap items-center gap-6">
-          <Button asChild size="lg" className="group">
+        <div data-assemble className="mt-10 flex flex-wrap gap-3">
+          <Button asChild size="lg" className="group font-mono">
             <Link to={projectsHref}>
-              {t.ctaProjects}
+              <ScrambleText text={t.ctaProjects} trigger="hover" />
               <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" weight="bold" aria-hidden="true" />
             </Link>
           </Button>
-          <a
-            href={`${import.meta.env.BASE_URL}${t.resumeFile}`}
-            download={t.resumeDownloadName}
-            className="group inline-flex min-h-11 items-center gap-2 text-body text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary"
-          >
-            {t.ctaResume}
-            <DownloadSimple className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" weight="bold" aria-hidden="true" />
-          </a>
-        </Reveal>
+          <Button asChild size="lg" variant="secondary" className="group font-mono">
+            <a href={`${import.meta.env.BASE_URL}${t.resumeFile}`} download={t.resumeDownloadName}>
+              <span aria-hidden="true" className="text-primary">$</span>
+              <ScrambleText text={t.ctaResume} trigger="hover" />
+              <DownloadSimple className="transition-transform duration-300 group-hover:translate-y-0.5" weight="bold" aria-hidden="true" />
+            </a>
+          </Button>
+        </div>
       </div>
-    </section>
-  );
-}
 
-/* -------------------------------------------------------------------------
-   Índice: os nomes dos sistemas, com a tela do ativo numa moldura fixa
-   ------------------------------------------------------------------------- */
-function Work({ t, projects, projectsHref }) {
-  const [active, setActive] = useState(0);
-
-  return (
-    <section aria-labelledby="work-heading" className="mt-40 md:mt-56">
-      <Reveal>
-        <h2 id="work-heading" className="text-lead text-foreground">
-          {t.workTitle}
-        </h2>
-      </Reveal>
-
-      <div className="mt-12 grid gap-10 lg:grid-cols-12">
-        <ul className="flex flex-col gap-10 lg:col-span-8 lg:gap-4">
-          {projects.map((project, i) => (
-            <Reveal as="li" key={project.name} delay={Math.min(i, 5) * 0.05}>
-              <Link
-                to={`${projectsHref}#${slugify(project.name)}`}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                className="group block lg:py-2.5"
-              >
-                {/* No celular, cada nome vem depois da própria tela */}
-                {project.image && (
-                  <img
-                    src={project.image}
-                    alt=""
-                    width="1440"
-                    height="900"
-                    loading="lazy"
-                    decoding="async"
-                    className="mb-4 aspect-[16/10] w-full object-cover object-top lg:hidden"
-                  />
-                )}
-                <span className="flex flex-col gap-1">
-                  <span
-                    className={cn(
-                      'text-head leading-none transition-colors duration-300',
-                      active === i ? 'text-foreground' : 'text-foreground lg:text-muted-foreground',
-                      'group-hover:text-foreground'
-                    )}
-                  >
-                    {project.name}
-                  </span>
-                  <span className="text-body text-muted-foreground">
-                    {project.kind} · {project.status}
-                  </span>
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-
-        {/* Moldura fixa: as telas empilhadas, trocadas por opacidade */}
-        <div className="hidden lg:col-span-4 lg:block">
-          <div className="sticky top-[15vh] aspect-[4/3] w-full overflow-hidden bg-surface" aria-hidden="true">
-            {projects.map((project, i) =>
-              project.image ? (
-                <img
-                  key={project.name}
-                  src={project.image}
-                  alt=""
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  className={cn(
-                    'absolute inset-0 size-full object-cover object-top transition-[opacity,visibility] duration-200',
-                    active === i ? 'visible opacity-100' : 'invisible opacity-0'
-                  )}
-                />
-              ) : (
-                <div
-                  key={project.name}
-                  className={cn(
-                    'absolute inset-0 flex flex-col justify-end gap-3 p-8 transition-[opacity,visibility] duration-200',
-                    active === i ? 'visible opacity-100' : 'invisible opacity-0'
-                  )}
-                >
-                  <p className="text-small text-muted-foreground">{t.noShot}</p>
-                  <p className="text-lead text-foreground">{project.decisions[0].title}</p>
-                </div>
-              )
-            )}
-          </div>
+      <div id="console" data-assemble className="scroll-mt-28 lg:col-span-6">
+        {/* Camada própria para o parallax de saída: a de fora é a peça da abertura */}
+        <div data-hero-console className="origin-top">
+          <HeroConsole locale={locale} />
         </div>
       </div>
     </section>
   );
 }
 
-/* -------------------------------------------------------------------------
-   A frase fixa à esquerda; à direita, o lugar e as telas passam
-   ------------------------------------------------------------------------- */
-function Statement({ t }) {
-  const pictures = [
-    {
-      src: '/world/rio-sorocaba.webp',
-      width: 1600,
-      height: 1072,
-      alt: t.worldCaptions.rio,
-      caption: t.worldCaptions.rio,
-      credit: { text: `${t.photoBy}: RobSabino, CC BY 2.0, via Wikimedia Commons`, href: 'https://commons.wikimedia.org/w/index.php?curid=35980429' },
-      className: 'lowkey w-full',
-    },
-    {
-      src: '/strip/agenda-hero.webp',
-      width: 862,
-      height: 640,
-      alt: t.worldCaptions.agenda,
-      caption: t.worldCaptions.agenda,
-      className: 'w-full',
-    },
-    {
-      src: '/strip/pendurai-pdv.webp',
-      width: 1131,
-      height: 640,
-      alt: t.worldCaptions.pendurai,
-      caption: t.worldCaptions.pendurai,
-      className: 'w-full',
-    },
-  ];
+// Card da pilha de projetos: captura de um lado, decisões de arquitetura do outro.
+function ProjectCard({ project, href, t, index }) {
+  const shot = { src: project.image, width: 1440, height: 900 };
 
   return (
-    <section className="mt-40 grid gap-12 md:mt-56 lg:grid-cols-12 lg:gap-10">
-      <div className="lg:sticky lg:top-[38vh] lg:col-span-5 lg:self-start">
-        <Reveal>
-          <p className="text-lead text-foreground">{t.statement}</p>
-        </Reveal>
-      </div>
-      <div className="flex flex-col gap-20 lg:col-span-6 lg:col-start-7 lg:gap-[14vh]">
-        {pictures.map((picture) => (
-          <Reveal as="figure" key={picture.src} className="m-0">
-            <img
-              src={picture.src}
-              alt={picture.alt}
-              width={picture.width}
-              height={picture.height}
-              loading="lazy"
-              decoding="async"
-              className={cn('block h-auto', picture.className)}
-            />
-            <figcaption className="mt-3 text-small text-muted-foreground">
-              {picture.caption}
-              {picture.credit && (
-                <>
-                  {' '}
-                  <a href={picture.credit.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
-                    {picture.credit.text}
-                  </a>
-                </>
-              )}
-            </figcaption>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* -------------------------------------------------------------------------
-   Close-ups: o detalhe em tela cheia, um cartão de uma coluna com o todo
-   ------------------------------------------------------------------------- */
-function Showcase({ t, projects, projectsHref }) {
-  const root = useRef(null);
-
-  // A foto de fundo aproxima devagar enquanto a seção cruza a tela.
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.utils.toArray('[data-drift]').forEach((img) => {
-          gsap.fromTo(
-            img,
-            { scale: 1.12 },
-            { scale: 1, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }
-          );
-        });
-      });
-    },
-    { scope: root }
-  );
-
-  return (
-    <section ref={root} aria-labelledby="showcase-0" className="-mx-4 mt-40 md:-mx-8 md:mt-56">
-      {SHOWCASE.map((item, i) => {
-        const project = projects.find((p) => p.name === item.name);
-        const Heading = i === 0 ? 'h2' : 'h3';
-        return (
-          <article key={item.name} className="relative flex h-[100svh] min-h-[640px] overflow-hidden">
-            <img
-              data-drift
-              src={item.closeup}
-              alt={t.projectsShotAlt(item.name)}
-              width={item.size[0]}
-              height={item.size[1]}
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 size-full object-cover brightness-[0.85]"
-            />
-            {/* Camada do cartão: transparente ao ponteiro, só o cartão recebe clique */}
-            <div className="pointer-events-none relative grid w-full grid-cols-1 items-end md:grid-cols-4 md:items-center md:px-8">
-              <Reveal
-                className={cn(
-                  'pointer-events-auto flex min-h-[46svh] flex-col gap-3 bg-foreground p-5 text-background md:min-h-[52svh] md:p-6',
-                  CARD_COLUMN[i]
-                )}
-              >
-                <Heading id={`showcase-${i}`} className="text-lead text-background">
-                  {project.name}
-                </Heading>
-                <p className="text-body text-background">{project.kind}</p>
-                <p className="text-body text-[#3d3d3d]">
-                  {t.showcaseFact}: {project.decisions[0].title}
-                </p>
-                <img
-                  src={item.whole}
-                  alt=""
-                  width="1024"
-                  height="640"
-                  loading="lazy"
-                  decoding="async"
-                  className="mt-2 aspect-[3/2] w-full object-cover object-top"
-                />
-                <Link
-                  to={`${projectsHref}#${slugify(project.name)}`}
-                  className="group mt-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-background px-5 text-body font-semibold text-foreground transition-[transform,background-color] duration-300 hover:-translate-y-px hover:bg-[#2a2a2a] active:scale-[0.97]"
-                >
-                  {t.caseStudy}
-                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" weight="bold" aria-hidden="true" />
-                </Link>
-              </Reveal>
-            </div>
-          </article>
-        );
-      })}
-    </section>
-  );
-}
-
-/* -------------------------------------------------------------------------
-   Ferramentas: a lista e o gerador que funciona ali mesmo
-   ------------------------------------------------------------------------- */
-function Tools({ t, tools }) {
-  return (
-    <section aria-labelledby="tools-heading" className="mt-40 grid grid-cols-1 gap-12 md:mt-56 lg:grid-cols-12 lg:gap-10">
-      <div className="lg:col-span-5">
-        <Reveal>
-          <h2 id="tools-heading" className="text-head text-foreground">
-            {t.toolsTitle}
-          </h2>
-          <p className="mt-5 max-w-md text-body text-foreground">{t.toolsLead}</p>
-        </Reveal>
-        <ul className="mt-10 grid gap-1">
-          {tools.map((tool, i) => (
-            <Reveal as="li" key={tool.path} delay={0.06 + i * 0.04}>
-              <Link
-                to={tool.path}
-                aria-label={t.toolAriaLabel(tool.title)}
-                className="group flex items-center gap-4 py-3 transition-colors duration-300"
-              >
-                <tool.icon className="size-5 shrink-0 text-primary" weight="regular" aria-hidden="true" />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-body text-foreground transition-colors group-hover:text-primary">{tool.title}</span>
-                  <span className="block text-body text-muted-foreground">{tool.description}</span>
-                </span>
-                <ArrowUpRight
-                  className="size-4 shrink-0 text-muted-foreground transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
-                  weight="bold"
-                  aria-hidden="true"
-                />
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-
-      <Reveal delay={0.1} className="lg:col-span-7 lg:pt-32">
-        <LiveGenerator t={t.live} />
-      </Reveal>
-    </section>
-  );
-}
-
-/* -------------------------------------------------------------------------
-   Sobre: painel recuado, a foto recortada em arco pelo próprio painel
-   ------------------------------------------------------------------------- */
-function About({ t, aboutHref }) {
-  return (
-    <section
-      aria-labelledby="about-heading"
-      className="relative mt-40 grid gap-12 overflow-hidden bg-surface px-5 pt-12 md:mt-56 md:px-14 md:pt-14 lg:min-h-[110svh] lg:grid-cols-[1fr_minmax(0,20rem)] lg:gap-16"
-    >
-      <div className="flex flex-col">
-        <Reveal>
-          <h2 id="about-heading" className="text-head text-foreground">
-            {t.aboutTitle}
-          </h2>
-        </Reveal>
-        <Reveal as="figure" delay={0.12} className="m-0 mt-auto hidden pt-16 lg:block">
-          <img
-            src="/world/museu-sorocabana.webp"
-            alt={t.aboutPhotoCaption}
-            width="1600"
-            height="1600"
-            loading="lazy"
-            decoding="async"
-            className="lowkey -mb-[8vw] aspect-square w-[34vw] object-cover [clip-path:inset(0_round_50%_50%_0_0/35%_35%_0_0)]"
-          />
-        </Reveal>
-      </div>
-
-      <div className="flex flex-col gap-14 pb-12 lg:pt-2">
-        {t.aboutBlocks.map((block, i) => (
-          <Reveal key={block.title} delay={0.06 + i * 0.06}>
-            <h3 className="text-lead text-foreground">{block.title}</h3>
-            <p className="mt-3 text-body text-foreground/85">{block.text}</p>
-          </Reveal>
-        ))}
-        <Reveal delay={0.18}>
-          <Button asChild variant="secondary" size="lg" className="group">
-            <Link to={aboutHref}>
-              {t.aboutCta}
-              <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" weight="bold" aria-hidden="true" />
-            </Link>
-          </Button>
-        </Reveal>
-        <Reveal as="figure" delay={0.12} className="m-0 lg:hidden">
-          <img
-            src="/world/museu-sorocabana.webp"
-            alt={t.aboutPhotoCaption}
-            width="1600"
-            height="1600"
-            loading="lazy"
-            decoding="async"
-            className="lowkey mx-auto aspect-square w-[86%] object-cover [clip-path:inset(0_round_50%_50%_0_0/35%_35%_0_0)]"
-          />
-        </Reveal>
-        <p className="-mt-8 text-small text-muted-foreground">
-          {t.aboutPhotoCaption}{' '}
-          <a
-            href="https://commons.wikimedia.org/w/index.php?curid=137361356"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4 hover:text-foreground"
-          >
-            {t.photoBy}: Ferik80, CC BY-SA 4.0, via Wikimedia Commons
-          </a>
-        </p>
-      </div>
-    </section>
-  );
-}
-
-/* -------------------------------------------------------------------------
-   Contato: o endereço como tipografia, nas cores invertidas
-   ------------------------------------------------------------------------- */
-function Contact({ t }) {
-  const phone = aboutPt.profile.phones[0];
-  return (
-    <section
-      aria-label={t.contactLabel}
-      className="-mx-4 mt-40 flex min-h-[100svh] flex-col justify-between bg-foreground px-4 py-10 text-background md:-mx-8 md:mt-56 md:px-8 md:py-12"
-    >
+    <article data-stack-card style={{ '--stack-index': index }} className="stack-card rounded-[var(--radius-panel)]">
+      {/* O Reveal fica por dentro: o <article> é grudado e escalado pelo GSAP da pilha */}
       <Reveal>
-        <p className="max-w-[30ch] text-lead text-background">{t.contactLead}</p>
+      <Link
+        to={href}
+        className="group block rounded-[var(--radius-panel)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <GlassCard spotlight className="grid grid-cols-1 gap-6 p-3 md:p-3 lg:grid-cols-12 lg:gap-8">
+          <div className="overflow-hidden rounded-[calc(var(--radius-panel)-8px)] lg:col-span-7">
+            {/* Camada do parallax (GSAP): separada da <img>, que tem transição de hover própria */}
+            <div data-parallax>
+              <img
+                src={shot.src}
+                alt={t.projectsShotAlt(project.name)}
+                width={shot.width}
+                height={shot.height}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+              />
+            </div>
+          </div>
+          <div className="flex flex-col gap-4 px-3 pb-4 lg:col-span-5 lg:justify-center lg:py-6 lg:pr-6 lg:pl-0">
+            <p className="font-mono text-sm text-muted-foreground tabular-nums">
+              <span className="text-primary">{String(index + 1).padStart(2, '0')}</span> / {project.stack[0]}
+            </p>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="text-3xl font-semibold tracking-tight md:text-4xl">{project.name}</h3>
+              <Badge variant="signal">{project.status}</Badge>
+            </div>
+            <p className="text-base leading-relaxed text-muted-foreground md:text-lg">{project.kind}</p>
+            <ul className="mt-1 grid gap-2">
+              {project.decisions.slice(0, 3).map((decision) => (
+                <li key={decision.title} className="glass-inset rounded-xl px-4 py-3 text-sm leading-snug text-foreground/90">
+                  {decision.title}
+                </li>
+              ))}
+            </ul>
+            <span className="mt-2 inline-flex items-center gap-2 font-mono text-sm text-primary">
+              {t.ctaProjects}
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" weight="bold" aria-hidden="true" />
+            </span>
+          </div>
+        </GlassCard>
+      </Link>
       </Reveal>
-
-      <Reveal delay={0.08}>
-        <a
-          href={LINKEDIN}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block text-head leading-[0.95] tracking-[-0.035em] text-background transition-colors duration-300 hover:text-[#6e5a4b] md:text-display"
-        >
-          linkedin.com/in/
-          <br />
-          vinnisantos
-        </a>
-      </Reveal>
-
-      <div className="flex flex-col gap-3 text-small md:flex-row md:items-end md:justify-between">
-        <p className="text-background">
-          <a href={phone.href} className="underline-offset-4 hover:underline">
-            {phone.display}
-          </a>
-          {' · '}
-          {t.contactCity}
-        </p>
-        <p className="flex gap-6">
-          <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="text-background underline-offset-4 hover:underline">
-            GitHub
-          </a>
-          <a
-            href={`${import.meta.env.BASE_URL}${t.resumeFile}`}
-            download={t.resumeDownloadName}
-            className="text-background underline-offset-4 hover:underline"
-          >
-            {t.ctaResume}
-          </a>
-        </p>
-      </div>
-    </section>
+    </article>
   );
 }
 
@@ -656,11 +186,63 @@ export default function Home() {
   const { pathname } = useLocation();
   const t = homeContent[locale];
   const tools = locale === 'en' ? toolsEn : toolsPt;
-  const en = locale === 'en';
-  const projectsHref = en ? '/en/projects' : '/projects';
-  const aboutHref = en ? '/en/about' : '/about';
-  const projects = projectsContent[locale].projects;
-  const currentPath = en ? '/en' : '/';
+  const projectsHref = locale === 'en' ? '/en/projects' : '/projects';
+  const allProjects = projectsContent[locale].projects;
+  const featured = FEATURED.map((name) => allProjects.find((p) => p.name === name));
+  const currentPath = locale === 'en' ? '/en' : '/';
+  const projectsRef = useRef(null);
+
+  // Parallax das capturas: cada uma desliza alguns % enquanto o card cruza a tela.
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      // Mesma condição do CSS que deixa os cards grudados (.stack-card).
+      mm.add('(prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 760px)', () => {
+        // Pilha: enquanto o próximo card desliza por cima, o de baixo encolhe e
+        // escurece. As posições saem das alturas (e não do getBoundingClientRect
+        // de cada card) porque um card grudado (sticky) está fora do lugar natural.
+        const cards = gsap.utils.toArray('[data-stack-card]');
+        const stack = cards[0]?.parentElement;
+        const stickyTop = (card) => parseFloat(getComputedStyle(card).top) || 0;
+        const naturalTop = (index) => {
+          const gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
+          const above = cards.slice(0, index).reduce((sum, card) => sum + card.offsetHeight + gap, 0);
+          return stack.getBoundingClientRect().top + window.scrollY + above;
+        };
+        cards.slice(0, -1).forEach((card, i) => {
+          // O brilho parte de um valor explícito: saindo de "none", o GSAP
+          // interpolaria a partir de brightness(0) e o card piscaria preto.
+          gsap.fromTo(card, { scale: 1, filter: 'brightness(1)' }, {
+            scale: 0.95 - (cards.length - 2 - i) * 0.02,
+            filter: 'brightness(0.7)',
+            ease: 'none',
+            scrollTrigger: {
+              start: () => naturalTop(i + 1) - (stickyTop(card) + card.offsetHeight),
+              end: () => naturalTop(i + 1) - stickyTop(cards[i + 1]),
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          });
+        });
+      });
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.utils.toArray('[data-parallax]').forEach((layer) => {
+          gsap.fromTo(
+            layer,
+            { yPercent: -4, scale: 1.1 },
+            {
+              yPercent: 4,
+              scale: 1.1,
+              ease: 'none',
+              scrollTrigger: { trigger: layer.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
+            }
+          );
+        });
+      });
+    },
+    { scope: projectsRef }
+  );
 
   return (
     <div>
@@ -668,7 +250,7 @@ export default function Home() {
         title={t.seo.title}
         description={t.seo.description}
         path={currentPath}
-        lang={en ? 'en-US' : 'pt-BR'}
+        lang={locale === 'en' ? 'en-US' : 'pt-BR'}
         structuredData={homeSchema(locale, currentPath, tools)}
         alternates={[
           { hreflang: 'pt-BR', href: SITE_URL + getLocalizedPath(pathname, 'pt') },
@@ -677,13 +259,118 @@ export default function Home() {
         ]}
       />
 
-      <Hero t={t} locale={locale} projectsHref={projectsHref} />
-      <Work t={t} projects={projects} projectsHref={projectsHref} />
-      <Statement t={t} />
-      <Showcase t={t} projects={projects} projectsHref={projectsHref} />
-      <Tools t={t} tools={tools} />
-      <About t={t} aboutHref={aboutHref} />
-      <Contact t={t} />
+      <Hero t={t} projectsHref={projectsHref} locale={locale} />
+
+      {/* Stack: o único marquee da página */}
+      <Reveal className="-mx-4 md:-mx-8">
+        <StackMarquee label={t.stackLabel} />
+      </Reveal>
+
+      {/* Projetos: bento com capturas reais */}
+      <section ref={projectsRef} aria-labelledby="projects-heading" className="mt-32 md:mt-44">
+        {/* React Bits ScrollReveal: as palavras do título desfocam e acendem conforme a rolagem */}
+        <Reveal>
+        <ScrollReveal
+          id="projects-heading"
+          baseRotation={0}
+          baseOpacity={0.15}
+          blurStrength={6}
+          wordAnimationEnd="bottom 60%"
+          containerClassName="my-0 max-w-3xl"
+          textClassName="text-4xl leading-[1.02] font-bold tracking-[-0.035em] md:text-6xl"
+        >
+          {t.projectsTitle}
+        </ScrollReveal>
+        </Reveal>
+        <Reveal delay={0.07}>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{t.projectsLead}</p>
+        </Reveal>
+
+        {/* Pilha de projetos: cada card gruda e o seguinte desliza por cima */}
+        <div className="mt-12 flex flex-col gap-6 lg:gap-10">
+          {featured.map((project, i) => (
+            <ProjectCard
+              key={project.name}
+              project={project}
+              href={`${projectsHref}#${slugify(project.name)}`}
+              t={t}
+              index={i}
+            />
+          ))}
+        </div>
+
+        <div className="mt-6 lg:mt-10">
+          <Reveal>
+            <Link
+              to={projectsHref}
+              className="group flex flex-col gap-4 rounded-[var(--radius-panel)] bg-primary p-7 text-primary-foreground transition-[transform,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-primary-hover active:scale-[0.99] md:flex-row md:items-center md:justify-between md:p-10"
+            >
+              <span>
+                <span className="block text-3xl font-bold tracking-[-0.03em] md:text-4xl">
+                  {t.projectsAll(allProjects.length)}
+                </span>
+                <span className="mt-2 block text-base text-primary-foreground/75">{t.projectsAllHint}</span>
+              </span>
+              {/* React Bits Magnet: a seta é atraída pelo cursor quando ele chega perto */}
+              <Magnet padding={70} magnetStrength={3} wrapperClassName="shrink-0">
+                <span className="flex size-14 items-center justify-center rounded-full bg-primary-foreground text-primary">
+                  <ArrowRight className="size-6" weight="bold" aria-hidden="true" />
+                </span>
+              </Magnet>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Ferramentas: lista + elemento vivo */}
+      <section aria-labelledby="tools-heading" className="mt-32 grid grid-cols-1 gap-12 md:mt-44 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-5">
+          <Reveal>
+          <ScrollReveal
+            id="tools-heading"
+            baseRotation={0}
+            baseOpacity={0.15}
+            blurStrength={6}
+            wordAnimationEnd="bottom 60%"
+            containerClassName="my-0"
+            textClassName="text-4xl leading-[1.02] font-bold tracking-[-0.035em] md:text-5xl"
+          >
+            {t.toolsTitle}
+          </ScrollReveal>
+          </Reveal>
+          <Reveal delay={0.07}>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">{t.toolsLead}</p>
+          </Reveal>
+          <ul className="mt-10 grid gap-1">
+            {tools.map((tool, i) => (
+              <Reveal as="li" key={tool.path} delay={0.08 + i * 0.05}>
+                <Link
+                  to={tool.path}
+                  aria-label={t.toolAriaLabel(tool.title)}
+                  className="group flex items-center gap-4 rounded-xl px-3 py-3 transition-colors duration-300 hover:bg-white/5"
+                >
+                  <span className="glass-inset flex size-11 shrink-0 items-center justify-center rounded-full text-primary">
+                    <tool.icon className="size-5" weight="duotone" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-medium text-foreground">{tool.title}</span>
+                    <span className="block text-sm text-muted-foreground md:truncate">{tool.description}</span>
+                  </span>
+                  <ArrowUpRight
+                    className="size-4 shrink-0 text-muted-foreground transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+                    weight="bold"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+
+        <Reveal delay={0.12} className="lg:col-span-7 lg:pt-28">
+          <LiveGenerator t={t.live} />
+        </Reveal>
+      </section>
     </div>
   );
 }

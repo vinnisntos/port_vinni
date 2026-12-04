@@ -15,7 +15,7 @@ const C = {
   text: '#e6eefb',
 };
 const SANS = '"Geist Variable", ui-sans-serif, system-ui, sans-serif';
-const MONO = '"Geist Mono Variable", ui-monospace, "Cascadia Code", monospace'; // taste-skill-ignore: o certificado imita um arquivo de código
+const MONO = '"Geist Mono Variable", ui-monospace, "Cascadia Code", monospace';
 
 const COPY = {
   pt: {
@@ -144,7 +144,7 @@ function draw(ctx, t, name, lang) {
   });
 
   // rodapé: dados à esquerda, assinatura à direita
-  const serial = `0x${Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase()}`; // taste-skill-ignore: data no certificado
+  const serial = `0x${Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
   const date = new Date().toLocaleDateString(t.locale, { day: '2-digit', month: 'long', year: 'numeric' });
   ctx.font = `400 19px ${MONO}`;
   [
@@ -197,7 +197,7 @@ export async function downloadCertificate(locale = 'pt', rawName = '') {
   const name = rawName.trim().slice(0, 40) || t.anon;
   try {
     await Promise.all([
-      document.fonts.load(`700 84px "Geist Mono Variable"`), // taste-skill-ignore
+      document.fonts.load(`700 84px "Geist Mono Variable"`),
       document.fonts.load(`700 68px "Geist Variable"`),
     ]);
   } catch {

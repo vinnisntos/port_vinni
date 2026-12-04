@@ -109,15 +109,15 @@ export const aboutPt = {
   social: { github: 'GitHub', linkedin: 'LinkedIn' },
 
   sectionHeadings: {
-    history: 'Minha história',
-    workProfile: 'Como trabalho',
+    history: 'Minha História',
+    workProfile: 'Como Trabalho',
     growth: 'Em evolução',
-    skills: 'Competências técnicas',
-    experience: 'Experiência profissional',
-    education: 'Formação acadêmica',
-    courses: 'Cursos e certificações',
+    skills: 'Competências Técnicas',
+    experience: 'Experiência Profissional',
+    education: 'Formação Acadêmica',
+    courses: 'Cursos e Certificações',
     languages: 'Idiomas',
-    stack: 'Como construí este portfólio',
+    stack: 'Como Construí Este Portfólio',
   },
 
   workProfile: {
@@ -228,7 +228,7 @@ export const aboutPt = {
     {
       company: 'PendurAi',
       role: 'Cofundador · Arquitetura e Desenvolvimento Full Stack, ERP e PDV (SaaS) para Adegas e Mercados',
-      period: 'Em produção (beta)',
+      period: 'Em Produção (beta)',
       bullets: [
         'SaaS multi-tenant de PDV e ERP em produção na AWS EC2 (pendurai.vinnisantos.com.br), com isolamento de dados por loja (tenant_id), painel de SuperAdmin e licenciamento com bloqueio automático de acesso suspenso, cancelado ou expirado.',
         'PDV completo com venda por código de barras ou nome, atalhos de teclado, comandas por mesa e transação atômica (estoque + venda + ledger em uma única operação).',
@@ -240,7 +240,7 @@ export const aboutPt = {
     {
       company: 'Mocidade 015',
       role: 'Desenvolvedor Full Stack, Sistema de Passagens e Reservas',
-      period: 'Em produção',
+      period: 'Em Produção',
       bullets: [
         'Sistema 100% em produção com dados reais em mocidade015.vinnisantos.com.br, usado ativamente na venda e reserva de passagens de ônibus para viagens em grupo, com seleção de assentos, lista de espera e gestão de acompanhantes.',
         'Desenvolvido em ASP.NET Core (Razor Pages) com C# .NET 10, Entity Framework Core e PostgreSQL, incluindo cadastro em lote de passageiros com dados completos (CPF, RG, contatos de emergência, congregação).',
@@ -251,7 +251,7 @@ export const aboutPt = {
     {
       company: 'MarcAi',
       role: 'Desenvolvedor Full Stack, Plataforma de Agendamento (SaaS)',
-      period: 'Em desenvolvimento',
+      period: 'Em Desenvolvimento',
       bullets: [
         'Plataforma multi-tenant de agendamento para salões de estética: cada salão em seu subdomínio, com isolamento por tenant conferido a cada requisição e onboarding self-service.',
         'Agenda com preço e duração por profissional, conflito de horário bloqueado no próprio banco (constraint EXCLUDE no PostgreSQL) e regra de cancelamento reforçada por trigger.',
@@ -262,7 +262,7 @@ export const aboutPt = {
     {
       company: 'Life OS',
       role: 'Desenvolvedor Full Stack, Dashboard de Gestão Pessoal',
-      period: 'Em produção',
+      period: 'Em Produção',
       bullets: [
         'Aplicação fullstack de rotina e produtividade, em uso diário como ferramenta pessoal em lifeos.vinnisantos.com.br, com módulos de treinos, alimentação e Kanban de estudos e trabalhos.',
         'Stack: Next.js 16 (App Router), Supabase (Postgres, Auth e RLS), Drizzle ORM, Tailwind CSS v4 e shadcn/ui, com imagem Docker gerada no GitHub Actions e servida atrás de nginx na AWS EC2.',
@@ -272,7 +272,7 @@ export const aboutPt = {
     {
       company: 'Projetos Independentes',
       role: 'Desenvolvedor de Software, github.com/vinnisntos',
-      period: 'Em desenvolvimento',
+      period: 'Em Desenvolvimento',
       bullets: [
         'Agenda Osvair (agenda.osvairsantos.com.br): agendamento online para transporte executivo, com fluxo de solicitação, orçamento e aprovação do cliente; front estático com Supabase (Auth, RLS e funções RPC), servido por nginx em AWS EC2.',
         'Lopes Vision (demonstrativo.vinnisantos.com.br): site demonstrativo de agendamento para uma ótica, em Next.js, em que o cliente escolhe serviço, dia e horário sem criar conta e recebe a confirmação na tela.',

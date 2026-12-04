@@ -5,9 +5,11 @@ import Navbar from './components/site/Navbar';
 import Footer from './components/site/Footer';
 import ScrollToTop from './components/site/ScrollToTop';
 import SmoothScroll from './components/site/SmoothScroll';
+import ScrollProgress from './components/site/ScrollProgress';
+import AssembleIntro from './components/site/AssembleIntro';
+import Backdrop from './components/site/Backdrop';
 import CommandPaletteHost from './components/site/CommandPaletteHost';
 import EasterEggs from './components/site/EasterEggs';
-import TerminalHost from './components/site/TerminalHost';
 import Home from './pages/Home';
 
 // A Home é a página de entrada e vai no bundle principal; as demais rotas
@@ -36,16 +38,13 @@ function App() {
         <MotionConfig reducedMotion="user">
           <SmoothScroll />
           <ScrollToTop />
+          <ScrollProgress />
+          <AssembleIntro />
+          <Backdrop />
           <CommandPaletteHost />
           <EasterEggs />
-          <TerminalHost />
-          <div className="relative flex min-h-[100dvh] flex-col overflow-x-clip text-foreground">
-            <a
-              href="#main-content"
-              className="sr-only z-[60] bg-primary px-4 py-2 text-small font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-            >
-              Pular para o conteúdo
-            </a>
+          {/* data-agent-stage: onde os cursores dos agentes são desenhados ao rolar (lib/agents.js) */}
+          <div data-agent-stage className="relative flex min-h-[100dvh] flex-col overflow-x-clip text-foreground">
             <Navbar />
 
             <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 md:px-8">

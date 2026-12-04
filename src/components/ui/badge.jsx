@@ -3,15 +3,15 @@ import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center gap-1.5 text-small whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3.5",
+  "inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full px-3 py-1 text-sm font-medium whitespace-nowrap transition-colors [&>svg]:pointer-events-none [&>svg]:size-3.5",
   {
     variants: {
       variant: {
-        // Rótulos em texto corrido, sem caixa nem pílula
-        default: "text-muted-foreground",
-        // estado real (em produção, válido...): o acento num marcador pequeno
-        signal: "text-foreground before:size-1.5 before:rounded-full before:bg-primary before:content-['']",
-        muted: "text-muted-foreground",
+        // chip de vidro neutro (stack, tags)
+        default: "glass-inset text-foreground/90",
+        // estado real (em produção, válido...)
+        signal: "bg-primary/10 text-primary ring-1 ring-inset ring-primary/25",
+        muted: "bg-white/5 text-muted-foreground",
       },
     },
     defaultVariants: {

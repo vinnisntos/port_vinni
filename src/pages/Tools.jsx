@@ -1,97 +1,13 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, GithubLogo } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { Badge } from '@/components/ui/badge';
+import GlassCard from '../components/site/GlassCard';
 import PageHeader from '../components/site/PageHeader';
 import Reveal from '../components/site/Reveal';
 import Seo from '../components/Seo';
 import { itemListSchema } from '../utils/seo';
 import { toolsPt as tools } from '../content/tools';
-
-// Tela de cada ferramenta já em uso (capturas do próprio site, public/tool-shots).
-const SHOTS = {
-  '/tools/email-validator': { src: '/tool-shots/email-validator.webp', h: 467 },
-  '/tools/cpf': { src: '/tool-shots/cpf.webp', h: 729 },
-  '/tools/cnpj': { src: '/tool-shots/cnpj.webp', h: 723 },
-  '/tools/cep': { src: '/tool-shots/cep.webp', h: 719 },
-  '/tools/phone-validator': { src: '/tool-shots/phone-validator.webp', h: 495 },
-  '/tools/fake-data': { src: '/tool-shots/fake-data.webp', h: 739 },
-};
-
-/**
- * Índice: os nomes das ferramentas em tamanho de título, a tela da ativa numa
- * moldura fixa ao lado. No celular, cada nome vem depois da própria tela.
- */
-function ToolIndex() {
-  const [active, setActive] = useState(0);
-
-  return (
-    <div className="grid gap-10 lg:grid-cols-12">
-      <ul className="flex flex-col gap-12 lg:col-span-7 lg:gap-6">
-        {tools.map((tool, i) => (
-          <Reveal as="li" key={tool.path} delay={Math.min(i, 5) * 0.05}>
-            <Link
-              to={tool.path}
-              aria-label={`Abrir ${tool.title}`}
-              onMouseEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
-              className="group block"
-            >
-              <img
-                src={SHOTS[tool.path].src}
-                alt=""
-                width="1200"
-                height={SHOTS[tool.path].h}
-                loading="lazy"
-                decoding="async"
-                className="mb-4 w-full lg:hidden"
-              />
-              <span className="flex items-baseline justify-between gap-6">
-                <span
-                  className={cn(
-                    'text-head leading-none transition-colors duration-300 group-hover:text-foreground',
-                    active === i ? 'text-foreground' : 'text-foreground lg:text-muted-foreground'
-                  )}
-                >
-                  {tool.title}
-                </span>
-                <ArrowUpRight
-                  className="size-6 shrink-0 text-muted-foreground transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
-                  weight="bold"
-                  aria-hidden="true"
-                />
-              </span>
-              <span className="mt-2 block text-body text-muted-foreground">
-                {tool.description} · {tool.tags.join(', ')}
-              </span>
-            </Link>
-          </Reveal>
-        ))}
-      </ul>
-
-      <div className="hidden lg:col-span-5 lg:block">
-        <div className="sticky top-[18vh] aspect-[1200/740] w-full" aria-hidden="true">
-          {tools.map((tool, i) => (
-            <img
-              key={tool.path}
-              src={SHOTS[tool.path].src}
-              alt=""
-              width="1200"
-              height={SHOTS[tool.path].h}
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-              className={cn(
-                'absolute inset-x-0 top-0 w-full transition-[opacity,visibility] duration-200',
-                active === i ? 'visible opacity-100' : 'invisible opacity-0'
-              )}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function Tools() {
   return (
@@ -111,11 +27,56 @@ export default function Tools() {
         description="Utilitários e validadores para desenvolvedores. Todas as ferramentas são executadas no navegador, sem envio de dados para servidores externos."
       />
 
-      <ToolIndex />
+      {/* Grade assimétrica: a primeira linha tem uma peça larga e uma estreita, a segunda inverte */}
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-6">
+        {tools.map((tool, i) => {
+          const wide = i % 4 === 0 || i % 4 === 3;
+          return (
+            <Reveal
+              as="li"
+              key={tool.path}
+              delay={(i % 2) * 0.07}
+              className={wide ? 'md:col-span-4' : 'md:col-span-2'}
+            >
+              <Link
+                to={tool.path}
+                aria-label={`Abrir ${tool.title}`}
+                className="group block h-full rounded-[var(--radius-panel)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <GlassCard spotlight className="flex h-full min-h-56 flex-col justify-between gap-10">
+                  <div className="flex items-start justify-between">
+                    <span className="glass-inset flex size-14 items-center justify-center rounded-full text-primary transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110">
+                      <tool.icon className="size-7" weight="duotone" aria-hidden="true" />
+                    </span>
+                    <ArrowUpRight
+                      className="size-5 text-muted-foreground transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+                      weight="bold"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div>
+                    <h2 className={wide ? 'text-3xl font-semibold tracking-tight' : 'text-2xl font-semibold tracking-tight'}>
+                      {tool.title}
+                    </h2>
+                    <p className="mt-2 max-w-md text-base leading-relaxed text-foreground/75">{tool.description}</p>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {tool.tags.map((tag) => (
+                        <li key={tag}>
+                          <Badge variant="muted">{tag}</Badge>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </GlassCard>
+              </Link>
+            </Reveal>
+          );
+        })}
+      </ul>
 
       <Reveal>
-        <div className="mt-40 flex flex-col items-start gap-6 md:mt-56 md:flex-row md:items-center md:justify-between">
-          <p className="max-w-xl text-lead text-foreground">
+        <div className="mt-24 flex flex-col items-start gap-6 md:mt-32 md:flex-row md:items-center md:justify-between">
+          <p className="max-w-xl text-2xl leading-snug font-medium tracking-tight md:text-3xl">
             Precisa de mais alguma ferramenta específica?
           </p>
           <Button asChild size="lg" variant="secondary">

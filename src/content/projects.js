@@ -225,42 +225,6 @@ export const projectsContent = {
         debt: null,
         links: { site: 'https://agenda.osvairsantos.com.br' },
       },
-      {
-        name: 'Carpina',
-        image: '/shots/carpina.webp',
-        imageAlt: 'Print do jogo Carpina: o quintal do Tio DJ visto do meio do mato',
-        schema: { '@type': 'VideoGame', applicationCategory: 'GameApplication', operatingSystem: 'Windows, Android' },
-        kind: 'Jogo de teste feito na resenha para aprender como funcionam os builds da Godot',
-        role: 'Projeto de aprendizado · ideia, design e validação',
-        status: 'Aprendizado (beta)',
-        stack: ['Godot 4.7', 'GDScript', 'Blender + Python', 'Inno Setup', 'Android'],
-        context:
-          'Um game em primeira pessoa sobre carpinar um lote que nunca acaba. A piada foi a desculpa; o objetivo era estudar o caminho do projeto na engine até um instalador na máquina de outra pessoa. A implementação contou com IA (Claude e Codex).',
-        decisions: [
-          {
-            title: 'Um projeto, dois builds',
-            text: 'O mesmo código gera o instalador do Windows e o APK do Android. O celular usa um perfil mais leve, texturas comprimidas e controles de toque.',
-          },
-          {
-            title: 'Instalador sem senha de administrador',
-            text: 'O export da Godot é empacotado com Inno Setup e instala só para o usuário. Cada beta sai no GitHub Releases com o SHA-256 dos arquivos.',
-          },
-          {
-            title: 'Mundo em pedaços',
-            text: 'O lote é dividido em chunks de 32 m que carregam e descarregam em volta do jogador. O estado de cada pedaço visitado vai para o save.',
-          },
-          {
-            title: 'Teste automático antes do build',
-            text: 'Os testes rodam sem janela e os cenários tiram prints do jogo, para conferir economia, save e visual antes de cada beta.',
-          },
-        ],
-        debt: 'É um teste, não um produto. O instalador não tem assinatura digital, o Android foi validado só em emulador e falta medir desempenho em computador fraco.',
-        links: {
-          site: `${GITHUB}/carpina-beta/releases`,
-          siteLabel: 'Baixar a beta',
-          repo: `${GITHUB}/carpina-beta`,
-        },
-      },
     ],
   },
 
@@ -483,42 +447,6 @@ export const projectsContent = {
         ],
         debt: null,
         links: { site: 'https://agenda.osvairsantos.com.br' },
-      },
-      {
-        name: 'Carpina',
-        image: '/shots/carpina.webp',
-        imageAlt: 'Screenshot of the game Carpina: the uncle’s yard seen from the tall grass',
-        schema: { '@type': 'VideoGame', applicationCategory: 'GameApplication', operatingSystem: 'Windows, Android' },
-        kind: 'A just-for-fun test game, built to learn how Godot builds work',
-        role: 'Learning project · concept, design, and validation',
-        status: 'Learning (beta)',
-        stack: ['Godot 4.7', 'GDScript', 'Blender + Python', 'Inno Setup', 'Android'],
-        context:
-          'A first-person game about weeding a plot of land that never ends. The joke was the excuse; the goal was to study the path from an engine project to an installer on someone else’s machine. Implementation was AI-assisted (Claude and Codex).',
-        decisions: [
-          {
-            title: 'One project, two builds',
-            text: 'The same code produces the Windows installer and the Android APK. Phones get a lighter profile, compressed textures, and touch controls.',
-          },
-          {
-            title: 'Installer with no admin password',
-            text: 'The Godot export is packaged with Inno Setup and installs per user. Each beta ships on GitHub Releases with the SHA-256 of its files.',
-          },
-          {
-            title: 'A world in pieces',
-            text: 'The land is split into 32 m chunks that load and unload around the player. The state of every visited piece goes into the save.',
-          },
-          {
-            title: 'Automated checks before the build',
-            text: 'Tests run headless and scenarios capture screenshots, so economy, saves, and visuals are checked before each beta.',
-          },
-        ],
-        debt: 'This is a test, not a product. The installer is unsigned, Android was only validated on an emulator, and performance on low-end PCs is still unmeasured.',
-        links: {
-          site: `${GITHUB}/carpina-beta/releases`,
-          siteLabel: 'Download the beta',
-          repo: `${GITHUB}/carpina-beta`,
-        },
       },
     ],
   },

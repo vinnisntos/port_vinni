@@ -47,7 +47,7 @@ export default function BrowserFrame({ src, alt, url, priority = false, tilt = f
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group glass-inset flex min-w-0 flex-1 items-center gap-2 rounded-full px-3 py-1.5 text-small text-muted-foreground transition-colors hover:text-foreground"
+              className="group glass-inset flex min-w-0 flex-1 items-center gap-2 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               <LockSimple className="size-3.5 shrink-0 text-primary" weight="bold" aria-hidden="true" />
               <span className="truncate">{host}</span>

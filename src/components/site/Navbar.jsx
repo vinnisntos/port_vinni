@@ -44,7 +44,7 @@ function LanguageSwitcher({ locale, pathname, label, onNavigate, className = '' 
     <div
       role="group"
       aria-label={label}
-      className={cn('flex items-center gap-1', className)}
+      className={cn('glass-inset flex items-center rounded-full p-0.5', className)}
     >
       {options.map((option) => {
         const active = locale === option.code;
@@ -56,8 +56,8 @@ function LanguageSwitcher({ locale, pathname, label, onNavigate, className = '' 
             aria-current={active ? 'true' : undefined}
             lang={option.code === 'pt' ? 'pt-BR' : 'en-US'}
             className={cn(
-              'flex min-h-11 min-w-9 items-center justify-center text-small transition-colors duration-300',
-              active ? 'font-semibold text-foreground' : 'text-muted-foreground hover:text-foreground'
+              'rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-300',
+              active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
             )}
           >
             <span aria-hidden="true">{option.short}</span>
@@ -70,7 +70,19 @@ function LanguageSwitcher({ locale, pathname, label, onNavigate, className = '' 
 }
 
 function Wordmark() {
-  return <span className="text-small font-semibold text-foreground">Vinnicius Santos</span>;
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="flex size-8 items-center justify-center rounded-full bg-primary text-sm font-black tracking-tight text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.4)]"
+      >
+        VS
+      </span>
+      <span className="text-base font-bold tracking-tight text-foreground">
+        SANTOS<span className="font-light text-primary">DEV</span>
+      </span>
+    </>
+  );
 }
 
 export default function Navbar() {
@@ -81,6 +93,7 @@ export default function Navbar() {
 
   const en = locale === 'en';
   const links = [
+    { path: en ? '/en' : '/', label: t.links.home, end: true },
     { path: en ? '/en/projects' : '/projects', label: t.links.projects, end: false },
     { path: '/tools', label: t.links.tools, end: false },
     { path: en ? '/en/about' : '/about', label: t.links.about, end: false },
@@ -102,13 +115,17 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-background px-4 md:px-8">
-      <nav aria-label={t.nav} className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6">
-        <Link to={en ? '/en' : '/'} onClick={handleLogoClick} aria-label={t.homeLink} className="flex min-h-11 items-center">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-4">
+      <nav
+        data-assemble-once
+        aria-label={t.nav}
+        className="glass-strong mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full pr-2 pl-3 md:h-16 md:pr-3 md:pl-4"
+      >
+        <Link to={en ? '/en' : '/'} onClick={handleLogoClick} aria-label={t.homeLink} className="flex items-center gap-2.5 rounded-full">
           <Wordmark />
         </Link>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-1 md:flex">
           {links.map((link) => (
             <li key={link.label}>
               <NavLink
@@ -116,8 +133,8 @@ export default function Navbar() {
                 end={link.end}
                 className={({ isActive }) =>
                   cn(
-                    'flex min-h-11 items-center text-small transition-colors duration-300',
-                    isActive ? 'text-foreground underline decoration-primary decoration-2 underline-offset-[10px]' : 'text-muted-foreground hover:text-foreground'
+                    'rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300',
+                    isActive ? 'bg-white/8 text-foreground' : 'text-muted-foreground hover:text-foreground'
                   )
                 }
               >
@@ -127,16 +144,16 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-5 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
           <button
             type="button"
             onClick={() => emit('palette:open')}
             aria-label={t.searchLabel}
-            className="group flex min-h-11 items-center gap-2 text-small text-muted-foreground transition-colors hover:text-foreground"
+            className="group glass-inset flex h-9 items-center gap-2 rounded-full pr-1.5 pl-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <MagnifyingGlass className="size-4 transition-colors group-hover:text-primary" weight="bold" aria-hidden="true" />
-            <span>{t.search}</span>
-            <kbd className="hidden text-small text-muted-foreground lg:inline">Ctrl K</kbd>
+            <span className="hidden lg:inline">{t.search}</span>
+            <kbd className="rounded-full bg-white/8 px-2 py-0.5 font-mono text-xs text-foreground/80">Ctrl K</kbd>
           </button>
           <LanguageSwitcher locale={locale} pathname={pathname} label={t.langSwitcher} />
           <a
@@ -144,7 +161,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t.github}
-            className="flex size-11 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
+            className="flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white/8 hover:text-foreground"
           >
             <GithubLogo className="size-5" weight="bold" aria-hidden="true" />
           </a>
@@ -156,7 +173,7 @@ export default function Navbar() {
               type="button"
               onClick={() => emit('palette:open')}
               aria-label={t.searchLabel}
-              className="flex size-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface-2"
+              className="flex size-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-white/8"
             >
               <MagnifyingGlass className="size-5" weight="bold" aria-hidden="true" />
             </button>
@@ -164,7 +181,7 @@ export default function Navbar() {
               <button
                 type="button"
                 aria-label={t.openMenu}
-                className="flex size-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface-2"
+                className="flex size-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-white/8"
               >
                 <List className="size-5" weight="bold" aria-hidden="true" />
               </button>
@@ -181,8 +198,8 @@ export default function Navbar() {
                     onClick={close}
                     className={({ isActive }) =>
                       cn(
-                        'block py-3 text-head transition-colors',
-                        isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
+                        'block rounded-xl px-4 py-3 text-2xl font-semibold tracking-tight transition-colors',
+                        isActive ? 'bg-white/8 text-foreground' : 'text-muted-foreground hover:text-foreground'
                       )
                     }
                   >
@@ -197,7 +214,7 @@ export default function Navbar() {
                 href="https://github.com/vinnisntos"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full px-3 py-2 text-small font-medium text-muted-foreground hover:text-foreground"
+                className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground"
               >
                 <GithubLogo className="size-5" weight="bold" aria-hidden="true" /> GitHub
               </a>
